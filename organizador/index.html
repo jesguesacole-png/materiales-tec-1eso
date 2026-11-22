@@ -194,8 +194,10 @@ td.num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-spac
 .pill{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer;font-size:1rem;background:var(--paper)}
 .pill input{width:18px;height:18px;accent-color:var(--navy);margin:0}
 .pill:has(input:checked){border-color:var(--navy);background:var(--navy-soft);font-weight:700}
-.member{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:8px;align-items:center}
-@media (max-width:600px){.member{grid-template-columns:minmax(0,1fr) auto}.member select{grid-column:1/2}}
+.member{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center}
+.member-h{font-size:.9rem;font-weight:700;color:var(--ink-soft)}
+.userbox{display:flex;align-items:center;gap:4px;min-width:0}.userbox input{flex:1 1 auto;min-width:0}.userbox span{font-size:.85rem;color:var(--ink-soft);white-space:nowrap}
+@media (max-width:600px){.member{grid-template-columns:minmax(0,1fr) auto;padding-bottom:10px;border-bottom:1px dashed var(--line)}.member>*:not(.iconbtn){grid-column:1/2}.member .iconbtn{grid-column:2;grid-row:1}.member-h{display:none}}
 .iconbtn{border:2px solid var(--line);background:var(--card);border-radius:10px;min-width:44px;padding:0 8px;height:44px;cursor:pointer;font-size:1.25rem;line-height:1}
 .panel-sec{border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:14px;background:var(--card)}
 .secnum{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--on-navy);font-family:var(--font-display);font-weight:800;margin-right:8px;font-size:1.05rem;vertical-align:middle}
@@ -425,6 +427,46 @@ code{font-family:var(--font-mono);background:var(--navy-soft);padding:0 5px;bord
 .seal-x:hover{background:var(--navy-soft)}
 @media (max-width:600px){.seal-body{padding:24px 18px 4px}.seal-body h2{font-size:1.3rem}.seal-foot{padding:12px 18px 18px}}
 @media print{.seal,.seal-ov{display:none!important}}
+/* ---------- Criterios curriculares, niveles y notas ---------- */
+.ccode{display:inline-block;font-family:var(--font-mono);font-size:.78em;font-weight:700;background:var(--navy-soft);color:var(--navy);border-radius:6px;padding:0 6px;margin-right:6px;vertical-align:1px;white-space:nowrap}
+.lv,.gb{display:inline-grid;place-items:center;min-width:2.4em;padding:2px 7px;border-radius:8px;font-weight:700;font-family:var(--font-mono);font-size:.95rem;line-height:1.35;white-space:nowrap}
+.lv0,.gbx{background:transparent;color:var(--ink-soft);font-weight:400}
+.lv1{background:#fbd5d0;color:#7f1d12}.lv2{background:#fde9b8;color:#6b4100}.lv3{background:#d3efdc;color:#14532d}.lv4{background:#a9dfbd;color:#0b3d20}
+.gb0{background:#fbd5d0;color:#7f1d12}.gb5{background:#fde9b8;color:#6b4100}.gb6{background:#d3efdc;color:#14532d}.gb7{background:#cfe4fb;color:#0c3a6b}.gb9{background:#9cc8f5;color:#062a52}
+.legend-row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.92rem;color:var(--ink-soft)}
+.rstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.rstat{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper)}
+.rstat b{display:block;font-family:var(--font-display);font-size:1.6rem;line-height:1.1}
+.rstat span{font-size:.92rem;color:var(--ink-soft)}
+.rtbl table{min-width:560px}
+.rtbl th,.rtbl td{vertical-align:middle}
+.rtbl td.c,.rtbl th.c{text-align:center}
+.rtbl th.crt,.rtbl td.crt{min-width:220px}
+.rtbl tfoot td{font-weight:700;background:var(--paper)}
+.warnchip{display:inline-block;font-size:.85rem;font-weight:700;border-radius:99px;padding:1px 9px;margin:2px 4px 2px 0;background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn)}
+.okchip{display:inline-block;font-size:.85rem;font-weight:700;border-radius:99px;padding:1px 9px;margin:2px 4px 2px 0;background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.rgroup h3{margin:0;font-family:var(--font-display);font-size:1.35rem}
+.ccards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.ccard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper);display:flex;flex-direction:column;gap:6px;min-width:0;overflow-wrap:anywhere}
+.ccard h4{margin:0;font-family:var(--font-display);font-size:1.1rem}
+.ccard p{margin:0;font-size:1rem}
+.ccard ul{margin:0;padding-left:18px;font-size:1rem;display:flex;flex-direction:column;gap:4px}
+.codegrid{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:8px 12px;align-items:center}
+.codegrid .ctx{font-size:1rem}
+@media (max-width:600px){.codegrid{grid-template-columns:minmax(0,1fr) 110px}}
+/* ---------- Guías de uso ---------- */
+.hsteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:h}
+.hstep{counter-increment:h;display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.hstep::before{content:counter(h);width:48px;height:48px;border-radius:14px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:1.5rem;line-height:1}
+.hstep h3{margin:0 0 4px;font-family:var(--font-display);font-size:1.3rem;line-height:1.2}
+.hstep p{margin:0;font-size:1.15rem}
+.tguide{display:flex;flex-direction:column;gap:14px}
+.tguide h3{margin:0;font-family:var(--font-display);font-size:1.3rem}
+.tguide ol,.tguide ul{margin:0;padding-left:24px;display:flex;flex-direction:column;gap:6px;font-size:1.05rem}
+.tguide p{margin:0;font-size:1.05rem}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.flow div{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);font-size:1rem}
+.flow b{display:block;font-family:var(--font-display);font-size:1.1rem;color:var(--navy)}
 .cardb{fill:var(--cardb);stroke:var(--wood-line);stroke-width:2;stroke-dasharray:7 5}
 </style>
 <style id="palcss"></style>
@@ -512,7 +554,7 @@ es:{brandSmall:'Taller · 1.º ESO · Kit OPITEC 122.979',brandTitle:'Organizado
   pal:{taller:'Taller',oceano:'Océano',bosque:'Bosque',uva:'Uva',contraste:'Alto contraste'},
   /* grupo */
   groupTitle:'Datos del grupo',gName:'Nombre del grupo',gCourse:'Curso y grupo',gSchool:'Centro',gTeacher:'Profesor/a',gDate:'Fecha de entrega',
-  members:'Componentes del grupo',memberName:'Nombre y apellidos',memberRole:'Papel',addMember:'+ Añadir componente',delMember:'Quitar',
+  members:'Componentes del grupo',memberName:'Nombre',memberUser:'Usuario del centro',memberUserPh:'p. ej. ana.garcia',memberFirst:'Nombre (solo el nombre)',membersHint:'Cada componente escribe su usuario de la cuenta del centro (lo que va antes de {dominio}) y solo su nombre de pila.',memWarnDup:'Hay dos componentes con el mismo usuario: {u}.',memWarnBad:'Revisad el usuario de {n}: solo letras sin tildes, números, punto, guion o guion bajo, y sin espacios.',memWarnNoUser:'Falta el usuario de: {n}.',memberRole:'Papel',addMember:'+ Añadir componente',delMember:'Quitar',
   roles:{coord:'Coordinador/a',measure:'Medidor/a',tools:'Herramientas',safety:'Seguridad y limpieza',other:'Otro'},
   /* diario */
   diaryTitle:'Diario de taller',diaryLead:'Al final de cada sesión, escribid lo que habéis hecho. Este diario os servirá para hacer la memoria técnica.',
@@ -564,7 +606,7 @@ en:{brandSmall:'Workshop · Year 8 · OPITEC kit 122.979',brandTitle:'Desk organ
   setNote:'Settings are saved in this browser.',
   pal:{taller:'Workshop',oceano:'Ocean',bosque:'Forest',uva:'Grape',contraste:'High contrast'},
   groupTitle:'Group details',gName:'Group name',gCourse:'Class',gSchool:'School',gTeacher:'Teacher',gDate:'Hand-in date',
-  members:'Group members',memberName:'Full name',memberRole:'Role',addMember:'+ Add member',delMember:'Remove',
+  members:'Group members',memberName:'Name',memberUser:'School username',memberUserPh:'e.g. ana.garcia',memberFirst:'First name only',membersHint:'Each member writes the username of their school account (the part before {dominio}) and only their first name.',memWarnDup:'Two members have the same username: {u}.',memWarnBad:'Check the username of {n}: only letters without accents, numbers, dot, hyphen or underscore, and no spaces.',memWarnNoUser:'Username missing for: {n}.',memberRole:'Role',addMember:'+ Add member',delMember:'Remove',
   roles:{coord:'Coordinator',measure:'Measurer',tools:'Tools',safety:'Safety and cleaning',other:'Other'},
   diaryTitle:'Workshop diary',diaryLead:'At the end of each lesson, write down what you did. This diary will help you write the technical report.',
   newEntry:'New diary entry',editEntry:'Edit entry',session:'Lesson',dDate:'Date',dSteps:'Which steps did you work on?',
@@ -1175,7 +1217,7 @@ es:{langBoth:'Español + English',tabEval:'Evaluación',evalTitle:'Autoevaluaci�
   peerNone:'Para la coevaluación hacen falta al menos dos componentes con nombre.',
   mSelfHint:'Se completa sola con la autoevaluación de cada componente (pestaña Evaluación).',goEval:'Ir a la evaluación',docCrit:'Criterio',
   imgAdd:'+ Añadir imágenes',imgDiaryT:'Imágenes de la sesión',imgDiaryHint:'Fotos o dibujos que os haya dado el profesor. Máximo 4.',plansOwnT:'Nuestros planos y dibujos',guideFigsChk:'Incluir los dibujos de la guía',
-  imgMax:'Ya habéis llegado al máximo de imágenes.',imgErr:'Alguna imagen no se ha podido guardar: el navegador no tiene espacio. Borrad alguna imagen o guardad una copia en archivo.',imgLoading:'Cargando…',imgMissing:'Imagen no disponible',imgBadType:'Solo se pueden subir imágenes (JPG, PNG…).',chooseOpt:'Elige una opción'},
+  imgMax:'Ya habéis llegado al máximo de imágenes.',imgErr:'Alguna imagen no se ha podido guardar: el navegador no tiene espacio. Borrad alguna imagen o guardad una copia en archivo.',imgLoading:'Cargando…',imgMissing:'Imagen no disponible',imgBadType:'Solo se pueden subir imágenes (JPG, PNG…).',chooseOpt:'Elige una opción',tabHelp:'Cómo se usa',helpTitle:'Cómo se usa esta web',helpLead:'Seguid estos pasos durante el proyecto. Todo se guarda en este ordenador: no hace falta el móvil.',helpGo:'Empezar por los datos del grupo',deliverT:'Entregar la evaluación al profesor',deliverLead:'Cuando todos hayáis hecho la autoevaluación y la coevaluación, una persona del grupo descarga este archivo y lo entrega en Classroom.',deliverBtn:'Descargar archivo para el profesor',deliverOk:'Archivo descargado. Ahora entregadlo en la tarea de Classroom.',deliverMissing:'Todavía falta:',deliverNoUser:'el usuario del centro de {n}',deliverNoSelf:'la autoevaluación de {n}',deliverNoPeer:'la coevaluación de {n}',fileDeliver:'evaluacion',importDeliverErr:'Ese archivo es la entrega para el profesor y no lleva las imágenes. Para cambiar de ordenador, usad «Guardar copia (archivo)».'},
 en:{langBoth:'Español + English',tabEval:'Assessment',evalTitle:'Self and peer assessment',
   evalNoNames:'First write your names in “Group details”, in the Workshop diary tab.',goGroup:'Go to Group details',
   selfWho:'Who is doing their self-assessment?',selfSave:'Save my self-assessment',selfSaved:'✔ Self-assessment saved.',
@@ -1184,7 +1226,7 @@ en:{langBoth:'Español + English',tabEval:'Assessment',evalTitle:'Self and peer 
   peerNone:'Peer assessment needs at least two group members with names.',
   mSelfHint:'It fills in by itself from each member’s self-assessment (Assessment tab).',goEval:'Go to assessment',docCrit:'Criterion',
   imgAdd:'+ Add pictures',imgDiaryT:'Pictures from this lesson',imgDiaryHint:'Photos or drawings your teacher has given you. 4 maximum.',plansOwnT:'Our own plans and drawings',guideFigsChk:'Include the guide drawings',
-  imgMax:'You have reached the maximum number of pictures.',imgErr:'A picture could not be saved: the browser has no space left. Delete a picture or save a backup file.',imgLoading:'Loading…',imgMissing:'Picture not available',imgBadType:'You can only upload pictures (JPG, PNG…).',chooseOpt:'Choose an option'}};
+  imgMax:'You have reached the maximum number of pictures.',imgErr:'A picture could not be saved: the browser has no space left. Delete a picture or save a backup file.',imgLoading:'Loading…',imgMissing:'Picture not available',imgBadType:'You can only upload pictures (JPG, PNG…).',chooseOpt:'Choose an option',tabHelp:'How to use it',helpTitle:'How to use this website',helpLead:'Follow these steps during the project. Everything is saved on this computer: you do not need a phone.',helpGo:'Start with the group details',deliverT:'Hand in the assessment to your teacher',deliverLead:'When everyone has done the self-assessment and the peer assessment, one person in the group downloads this file and hands it in on Classroom.',deliverBtn:'Download file for the teacher',deliverOk:'File downloaded. Now hand it in on the Classroom assignment.',deliverMissing:'Still missing:',deliverNoUser:'the school username of {n}',deliverNoSelf:'the self-assessment of {n}',deliverNoPeer:'the peer assessment of {n}',fileDeliver:'assessment',importDeliverErr:'That file is the hand-in for the teacher and has no pictures. To change computer, use “Save backup (file)”.'}};
 Object.keys(T2).forEach(function(l){ Object.keys(T2[l]).forEach(function(k){ T[l][k]=T2[l][k]; }); });
 
 var EVALC={
@@ -1206,6 +1248,22 @@ en:{lead:'At the end of the project, each of you rates your own work (self-asses
   peerCrit:['They did their part of the work.','They followed the safety rules.','They listened to and respected other people’s ideas.','They helped the group when needed.'],
   peerPos:'Something they did well',peerTip:'A tip to improve (be respectful)',
   privacy:'After you save your peer assessment, your answers are not shown on screen. Your teacher will review them.'}};
+var HOWTO={es:[
+ ['Escribid los datos del grupo','En la pestaña **Diario de taller**, arriba, en «Datos del grupo»: el usuario del centro de cada uno (sin {dominio}), vuestro nombre y el papel de cada uno.'],
+ ['Seguid la guía paso a paso','En la pestaña **Guía**, leed cada paso entero antes de empezar. Marcad las casillas de «Antes de seguir, comprobad» cuando lo tengáis.'],
+ ['Escribid el diario al acabar cada sesión','En **Diario de taller**, pulsad «Guardar entrada» con lo que habéis hecho, los problemas y cómo los habéis solucionado.'],
+ ['Guardad una copia antes de iros','Todo se guarda en este ordenador. Si al día siguiente usáis otro, pulsad **Guardar copia (archivo)** al terminar y **Cargar copia** en el nuevo.'],
+ ['Rellenad la memoria técnica','En **Memoria técnica**, completad cada apartado. Al final, pulsad «Imprimir o guardar en PDF» y entregad el PDF en Classroom.'],
+ ['Haced la autoevaluación y la coevaluación','En **Evaluación**, cada uno hace la suya por turnos, sin que miren los demás. Cuando guardas, tus respuestas dejan de verse.'],
+ ['Entregad la evaluación al profesor','En **Evaluación**, al final, una persona del grupo pulsa **Descargar archivo para el profesor** y lo entrega en la tarea de Classroom.']],
+en:[
+ ['Write the group details','In the **Workshop diary** tab, at the top, in “Group details”: each member’s school username (without {dominio}), your names and each person’s role.'],
+ ['Follow the guide step by step','In the **Guide** tab, read the whole step before you start. Tick the boxes in “Before you go on, check” when you have done it.'],
+ ['Write the diary at the end of each lesson','In **Workshop diary**, press “Save entry” with what you did, the problems and how you solved them.'],
+ ['Save a backup before you leave','Everything is saved on this computer. If you use a different one next time, press **Save backup (file)** at the end and **Load backup** on the new one.'],
+ ['Fill in the technical report','In **Technical report**, complete each section. At the end, press “Print or save as PDF” and hand in the PDF on Classroom.'],
+ ['Do the self and peer assessment','In **Assessment**, take turns and do your own without the others looking. When you save, your answers are no longer shown.'],
+ ['Hand in the assessment to your teacher','In **Assessment**, at the end, one person in the group presses **Download file for the teacher** and hands it in on the Classroom assignment.']]};
 var SAFETY_HAIR={es:{title:'Pelo, ropa y joyas',items:['Pelo largo recogido.','Nada de pulseras, colgantes ni mangas sueltas cerca del taladro.']},
                  en:{title:'Hair, clothes and jewellery',items:['Tie long hair back.','No bracelets, necklaces or loose sleeves near the drill.']}};
 var HOLES_CAP={es:'Qué tamaño tiene cada agujero (orientativo).',en:'Size of each hole (approximate).'};
@@ -1228,8 +1286,10 @@ function cleanRefs(a,max,mig){ var o=[]; if(!Array.isArray(a)) return o; a.forEa
   if(typeof p.id==='string'&&IMGID.test(p.id)) o.push({id:p.id,cap:str(p.cap,300)});
   else if(mig&&typeof p.data==='string'&&IMGDATA.test(p.data)){ var id=newImgId(); mig[id]=p.data; o.push({id:id,cap:str(p.cap,300)}); } }); return o; }
 function str(v,max){ v=typeof v==='string'?v:(v==null?'':String(v)); return max?v.slice(0,max):v; }
+/* Usuario de la cuenta del centro: en minúsculas y sin espacios. El dominio se añade al exportar. */
+function normUser(v){ return str(v,120).trim().toLowerCase().replace(/\s+/g,'').slice(0,80); }
 function blankData(){ return {v:2,settings:clone(DEFAULT_SETTINGS),checks:{},
-  group:{name:'',course:'1.º ESO',school:'',teacher:'',date:'',members:['coord','measure','tools','safety'].map(function(r){ return {id:newId(),name:'',role:r}; })},
+  group:{name:'',course:'1.º ESO',school:'',teacher:'',date:'',members:['coord','measure','tools','safety'].map(function(r){ return {id:newId(),name:'',user:'',role:r}; })},
   diary:[],memo:{intro:'',use:'',otherMat:'',tools:{},process:'',problems:'',safety:'',learned:'',improve:'',team:'',grade:'',plans:[],noGuideFigs:false},photos:[],draft:null,draftFor:null,eval:{self:{},peer:{}}}; }
 function cleanEntry(e,mig){
   var m=parseInt(e.mood,10);
@@ -1254,7 +1314,7 @@ function merge(base,o,mig){
   var seen={};
   base.group.members=(Array.isArray(base.group.members)?base.group.members:[]).filter(function(m){return m&&typeof m==='object';}).slice(0,6).map(function(m){
     var id=(typeof m.id==='string'&&IDRE.test(m.id)&&!seen[m.id])?m.id:newId(); seen[id]=1;
-    return {id:id,name:str(m.name,120),role:(ROLE_ALL.indexOf(m.role)>=0?m.role:'other')}; });
+    return {id:id,name:str(m.name,120),user:normUser(m.user),role:(ROLE_ALL.indexOf(m.role)>=0?m.role:'other')}; });
   ['name','course','school','teacher','date'].forEach(function(k){ base.group[k]=str(base.group[k],200); });
   var mt={}; if(base.memo.tools&&typeof base.memo.tools==='object'&&!Array.isArray(base.memo.tools)) Object.keys(base.memo.tools).forEach(function(k){ if(TOOLN.es[k]) mt[k]=!!base.memo.tools[k]; }); base.memo.tools=mt;
   base.memo.plans=cleanRefs(base.memo.plans,8,mig); base.memo.noGuideFigs=!!base.memo.noGuideFigs;
@@ -1292,7 +1352,7 @@ function baseFor(l){
   var tu={}; Object.keys(TOOL_USE[l]).forEach(function(k){ tu[k]=TOOL_USE[l][k].split('|')[1]||''; });
   return {ui:T[l],svg:SV[l],steps:(l==='en'?STEPS_EN:STEPS_ES),intro:INTRO[l],roleDesc:ROLE_DESC[l],
     safety:SAFETY[l].map(function(r){ return [r[1],r[2]]; }),safetyHair:SAFETY_HAIR[l],kit:KIT[l],holes:HOLES[l],holesHead:HOLES_H[l],holesCap:HOLES_CAP[l],
-    tools:TOOLN[l],toolUse:tu,evalc:EVALC[l]};
+    tools:TOOLN[l],toolUse:tu,evalc:EVALC[l],howto:HOWTO[l]};
 }
 var DEF={es:clone(baseFor('es')),en:clone(baseFor('en'))};
 function getPath(o,p){ var a=p.split('.'); for(var i=0;i<a.length;i++){ if(o==null) return undefined; o=o[a[i]]; } return o; }
@@ -1343,6 +1403,7 @@ function buildSchema(){
   g.push({id:'eval',sec:'Otros textos',label:'Autoevaluación y coevaluación',view:'eval',fields:[F('evalc.lead','area','Explicación general'),F('evalc.selfT','text','Título de la autoevaluación'),F('evalc.selfLead','area','Explicación de la autoevaluación'),
     F('evalc.levels','fixedlist','Niveles de la escala (del 1 al 4)'),F('evalc.selfCrit','list','Criterios de autoevaluación',{hint:critHint}),F('evalc.best','text','Pregunta: lo que mejor he hecho'),F('evalc.improve','text','Pregunta: lo que tengo que mejorar'),
     F('evalc.peerT','text','Título de la coevaluación'),F('evalc.peerLead','area','Explicación de la coevaluación'),F('evalc.peerCrit','list','Criterios de coevaluación',{hint:critHint}),F('evalc.peerPos','text','Pregunta: algo que ha hecho bien'),F('evalc.peerTip','text','Pregunta: un consejo'),F('evalc.privacy','area','Aviso de privacidad')]});
+  g.push({id:'help',sec:'Otros textos',label:'Cómo se usa (guía del alumnado)',view:'help',fields:[F('ui.tabHelp','text','Nombre de la pestaña'),F('ui.helpTitle','text','Título'),F('ui.helpLead','area','Explicación'),F('howto','pairs','Pasos',{cols:['Título','Explicación'],hint:'Escribe {dominio} donde quieras que aparezca el dominio del correo del centro (por ejemplo, @svpaul.car.es).'}),F('ui.deliverT','text','Evaluación: título de «Entregar»'),F('ui.deliverLead','area','Evaluación: explicación de «Entregar»')]});
   SVG_GROUPS.forEach(function(sg){ g.push({id:'f_'+sg[0],sec:'Textos de los dibujos',label:FIG_NAMES[sg[0]],fig:sg[0],fields:sg[1].map(function(k){ return F('svg.'+k,'svg',''); })}); });
   SCHEMA=g; SMAP={}; g.forEach(function(x){ x.fields.forEach(function(f){ SMAP[f.path]=f; }); });
 }
@@ -1369,7 +1430,7 @@ function parseLayer(o){
   return Lr;
 }
 function layerCount(Lr){ return Lr?Object.keys(Lr.es).length+Object.keys(Lr.en).length:0; }
-var OPT_FIELDS=['name','course','school','teacher'], HIDE_KEYS=['diary','memo','eval','self','peer'];
+var OPT_FIELDS=['name','course','school','teacher'], HIDE_KEYS=['diary','memo','eval','self','peer','help'], DEFAULT_DOMAIN='svpaul.car.es';
 function cleanMeta(m){ var o={}; if(!m||typeof m!=='object') return o;
   if(['es','en','both'].indexOf(m.lang)>=0) o.lang=m.lang;
   if(m.opts&&typeof m.opts==='object'){ var op={}; OPT_FIELDS.forEach(function(k){ var a=m.opts[k]; if(!Array.isArray(a)) return; var seen={}, c=[];
@@ -1377,9 +1438,12 @@ function cleanMeta(m){ var o={}; if(!m||typeof m!=='object') return o;
   if(m.hide&&typeof m.hide==='object'){ var h={}; HIDE_KEYS.forEach(function(k){ if(m.hide[k]===true) h[k]=true; });
     if(Array.isArray(m.hide.steps)){ var ids=DEF.es.steps.map(function(x){ return x.id; }).slice(1); h.steps=m.hide.steps.filter(function(x,i,a){ return typeof x==='string'&&ids.indexOf(x)>=0&&a.indexOf(x)===i; }); }
     o.hide=h; }
+  if(typeof m.domain==='string'){ var dm=m.domain.trim().toLowerCase().replace(/^@/,''); if(/^[a-z0-9.-]{0,80}$/.test(dm)) o.domain=dm; }
+  if(typeof m.evalName==='string') o.evalName=m.evalName.trim().slice(0,60);
+  if(m.codes&&typeof m.codes==='object'){ var cd={}; ['self','peer'].forEach(function(k){ if(Array.isArray(m.codes[k])) cd[k]=m.codes[k].slice(0,30).map(function(x){ return typeof x==='string'?x.trim().slice(0,24):''; }); }); o.codes=cd; }
   if(m.pass&&typeof m.pass==='object'&&/^[0-9a-f]{16,64}$/.test(m.pass.s)&&/^[0-9a-f]{64}$/.test(m.pass.h)&&m.pass.n>=1000&&m.pass.n<=200000&&m.pass.n%1===0) o.pass={s:m.pass.s,h:m.pass.h,n:m.pass.n};
   return o; }
-function mergeMeta(r,m){ if(!m) return; if(m.lang) r.lang=m.lang; if(m.opts){ r.opts=r.opts||{}; Object.keys(m.opts).forEach(function(k){ r.opts[k]=m.opts[k].slice(); }); } if(m.hide) r.hide=clone(m.hide); if(m.pass) r.pass=clone(m.pass); }
+function mergeMeta(r,m){ if(!m) return; if(m.lang) r.lang=m.lang; if(m.opts){ r.opts=r.opts||{}; Object.keys(m.opts).forEach(function(k){ r.opts[k]=m.opts[k].slice(); }); } if(m.hide) r.hide=clone(m.hide); if(m.pass) r.pass=clone(m.pass); if(m.domain!==undefined) r.domain=m.domain; if(m.evalName!==undefined) r.evalName=m.evalName; if(m.codes) r.codes=clone(m.codes); }
 function mergeLayers(a,b){ var r=emptyLayer(); [a,b].forEach(function(x){ if(!x) return; mergeMeta(r.meta,x.meta); ['es','en'].forEach(function(l){ Object.keys(x[l]).forEach(function(p){ r[l][p]=x[l][p]; }); }); }); return r; }
 var EMB=emptyLayer(), FILEO=null, DRAFT=null, FILE_STATUS='pending';
 function published(){ return mergeLayers(EMB,FILEO); }
@@ -1388,6 +1452,9 @@ function stable(v){ if(Array.isArray(v)) return '['+v.map(stable).join(',')+']';
 function canon(Lr){ var m=clone(Lr.meta||{}); if(!m.lang||m.lang==='both') delete m.lang;
   if(m.opts){ Object.keys(m.opts).forEach(function(k){ if(!m.opts[k].length) delete m.opts[k]; }); if(!Object.keys(m.opts).length) delete m.opts; }
   if(m.hide){ if(m.hide.steps&&!m.hide.steps.length) delete m.hide.steps; if(!Object.keys(m.hide).length) delete m.hide; }
+  if(m.domain===DEFAULT_DOMAIN) delete m.domain;
+  if(!m.evalName) delete m.evalName;
+  if(m.codes){ ['self','peer'].forEach(function(k){ if(m.codes[k]&&!m.codes[k].some(Boolean)) delete m.codes[k]; }); if(!Object.keys(m.codes).length) delete m.codes; }
   return stable({meta:m,es:Lr.es,en:Lr.en}); }
 function isUnpublished(){ return !!DRAFT&&canon(DRAFT)!==canon(published()); }
 var CUR=null, META={};
@@ -1426,10 +1493,20 @@ function plainBi(p){ var a=getPath(X(),p)||''; if(BI()){ var b=getPath(CUR.en,p)
 function TN(k){ return X().tools[k]||''; }
 function TNh(k){ return bp('tools.'+k,true); }
 function roleName(r){ var rs=X().ui.roles; return rs[r]||rs.other; }
-function named(m){ return !!(m.name&&m.name.trim()); }
+function named(m){ return !!((m.name&&m.name.trim())||m.user); }
+function dispName(m){ return (m.name&&m.name.trim())||m.user||'?'; }
+function DOMAIN(){ return typeof META.domain==='string'?META.domain:DEFAULT_DOMAIN; }
+function userLocal(u){ return String(u||'').split('@')[0]; }
+function userEmail(u){ u=String(u||''); if(!u) return ''; if(u.indexOf('@')>=0) return u; return DOMAIN()?u+'@'+DOMAIN():u; }
+function fillDom(s){ return String(s==null?'':s).replace(/\{dominio\}/g,DOMAIN()?'@'+DOMAIN():'@…'); }
+var USER_RE=/^[a-z0-9._-]+(@[a-z0-9.-]+)?$/;
+function CODES(k){ var c=META.codes&&META.codes[k]; return Array.isArray(c)?c:[]; }
+function codeChip(k,i){ var c=CODES(k)[i]; return c?'<span class="ccode" title="Criterio de evaluación">'+esc(c)+'</span>':''; }
+function n10(avg){ return avg==null?null:Math.round(avg*25)/10; }
+function plainTxt(s){ return String(s==null?'':s).replace(/\*\*([^*]+?)\*\*/g,'$1').replace(/`([^`]+?)`/g,'$1'); }
 function HIDE(){ return META.hide||{}; }
 function OPTS(k){ var o=META.opts&&META.opts[k]; return o&&o.length?o:null; }
-function tabOn(v){ var h=HIDE(); if(v==='diary') return !h.diary; if(v==='memo') return !h.memo; if(v==='eval') return !h.eval&&!(h.self&&h.peer); return true; }
+function tabOn(v){ var h=HIDE(); if(v==='help') return !h.help; if(v==='diary') return !h.diary; if(v==='memo') return !h.memo; if(v==='eval') return !h.eval&&!(h.self&&h.peer); return true; }
 function selfOn(){ return tabOn('eval')&&!HIDE().self; }
 function peerOn(){ return tabOn('eval')&&!HIDE().peer; }
 function stepOn(i){ var s=CUR.es.steps[i]; if(!s) return false; return i===0||(HIDE().steps||[]).indexOf(s.id)<0; }
@@ -1462,7 +1539,7 @@ function tabBtn(v,label){ return '<button class="tab" type="button" data-view="'
 function renderTop(){
   document.getElementById('brandSmall').textContent=t('brandSmall');
   document.getElementById('brandTitle').textContent=t('brandTitle');
-  var tabs=tabBtn('guide',t('tabGuide'))+(tabOn('diary')?tabBtn('diary',t('tabDiary')):'')+(tabOn('memo')?tabBtn('memo',t('tabMemo')):'')+(tabOn('eval')?tabBtn('eval',t('tabEval')):'');
+  var tabs=tabBtn('guide',t('tabGuide'))+(tabOn('diary')?tabBtn('diary',t('tabDiary')):'')+(tabOn('memo')?tabBtn('memo',t('tabMemo')):'')+(tabOn('eval')?tabBtn('eval',t('tabEval')):'')+(tabOn('help')?tabBtn('help',t('tabHelp')):'');
   if(view==='teacher'||DRAFT) tabs+=tabBtn('teacher','Profesor');
   tabs+='<button class="tab icon" type="button" id="openSet">'+GEAR+esc(t('tabSet'))+'</button>';
   document.getElementById('tabs').innerHTML=tabs;
@@ -1482,6 +1559,7 @@ function render(){
   else if(view==='diary') renderDiary();
   else if(view==='memo') renderMemo();
   else if(view==='eval') renderEval();
+  else if(view==='help') renderHelp();
   else renderTeacher();
   var want=pendingFocus||fid; pendingFocus=null;
   if(want){ var n=document.getElementById(want); if(n&&n!==document.activeElement){ try{ n.focus({preventScroll:true}); if(ss!=null&&want===fid&&n.setSelectionRange) n.setSelectionRange(ss,se); }catch(e){} } }
@@ -1566,16 +1644,31 @@ function groupBlock(){
   var h='<section class="panel-sec" id="groupSec"><h2 class="sec" style="margin:0">'+bt('groupTitle')+'</h2><div class="grid2">'+
     fOptOrText('name',bt('gName'),g.name)+fOptOrText('course',bt('gCourse'),g.course)+fOptOrText('school',bt('gSchool'),g.school)+fOptOrText('teacher',bt('gTeacher'),g.teacher)+
     '<div class="field"><label for="g_date">'+bt('gDate')+'</label><input type="date" id="g_date" data-g="date" value="'+esc(g.date)+'"></div></div>';
-  h+='<div class="field"><span class="lab">'+bt('members')+'</span><div style="display:flex;flex-direction:column;gap:8px">';
+  var dom=DOMAIN()?'@'+DOMAIN():'';
+  h+='<div class="field"><span class="lab">'+bt('members')+'</span><p class="hint">'+bi(function(x){ return fillDom(x.ui.membersHint); })+'</p><div style="display:flex;flex-direction:column;gap:8px">';
+  h+='<div class="member member-h" aria-hidden="true"><span>'+esc(t('memberUser'))+'</span><span>'+esc(t('memberFirst'))+'</span><span>'+esc(t('memberRole'))+'</span><span></span></div>';
   g.members.forEach(function(m,i){
-    h+='<div class="member"><input type="text" id="mem_n_'+i+'" data-mem="'+i+'" data-mf="name" value="'+esc(m.name)+'" maxlength="120" aria-label="'+esc(t('memberName'))+' '+(i+1)+'" placeholder="'+esc(t('memberName'))+'" class="inp">'+
+    h+='<div class="member"><div class="userbox"><input type="text" id="mem_u_'+i+'" data-mem="'+i+'" data-mf="user" value="'+esc(m.user)+'" maxlength="120" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="'+esc(t('memberUser'))+' '+(i+1)+'" placeholder="'+esc(t('memberUserPh'))+'" class="inp">'+(dom?'<span aria-hidden="true">'+esc(dom)+'</span>':'')+'</div>'+
+      '<input type="text" id="mem_n_'+i+'" data-mem="'+i+'" data-mf="name" value="'+esc(m.name)+'" maxlength="120" aria-label="'+esc(t('memberFirst'))+' '+(i+1)+'" placeholder="'+esc(t('memberFirst'))+'" class="inp">'+
       '<select id="mem_r_'+i+'" data-mem="'+i+'" data-mf="role" aria-label="'+esc(t('memberRole'))+'" class="inp">'+
       ROLE_ALL.map(function(r){ return '<option value="'+r+'"'+(m.role===r?' selected':'')+'>'+roleOpt(r)+'</option>'; }).join('')+'</select>'+
       '<button class="iconbtn" type="button" data-delmem="'+i+'" aria-label="'+esc(t('delMember'))+'">×</button></div>';
   });
-  h+='</div><div><button class="btn ghost small" type="button" id="addMem"'+(g.members.length>=6?' disabled':'')+'>'+esc(t('addMember'))+'</button></div></div></section>';
+  h+='</div><p class="msg err" id="memWarn" role="status">'+memberWarnings()+'</p><div><button class="btn ghost small" type="button" id="addMem"'+(g.members.length>=6?' disabled':'')+'>'+esc(t('addMember'))+'</button></div></div></section>';
   return h;
 }
+function memberWarnings(){
+  var ms=D.group.members, seen={}, dup=[], bad=[], nou=[];
+  ms.forEach(function(m){ var u=m.user;
+    if(u){ var k=userLocal(u); if(seen[k]&&dup.indexOf(k)<0) dup.push(k); seen[k]=1; if(!USER_RE.test(u)) bad.push(dispName(m)); }
+    else if(m.name&&m.name.trim()) nou.push(m.name.trim()); });
+  var w=[];
+  if(dup.length) w.push(t('memWarnDup').replace('{u}',dup.join(', ')));
+  if(bad.length) w.push(t('memWarnBad').replace('{n}',bad.join(', ')));
+  if(nou.length) w.push(t('memWarnNoUser').replace('{n}',nou.join(', ')));
+  return esc(w.join(' '));
+}
+function updateMemberWarn(){ var e=document.getElementById('memWarn'); if(e) e.innerHTML=memberWarnings(); }
 
 /* ---------- Diario ---------- */
 var editing=null;
@@ -1686,7 +1779,7 @@ function buildDoc(forWord){
   h+='<div class="cover"><h1>'+md(t('docProject'))+'</h1><div class="sub">'+esc(t('docTitle'))+' · '+md(t('docSub'))+'</div>';
   if(!forWord) h+='<div style="max-width:520px;margin:20px auto 0">'+FIG.portada()+'</div>';
   h+='<dl>'+(g.name?'<dt>'+esc(t('docGroup'))+'</dt><dd>'+esc(g.name)+'</dd>':'')+
-    '<dt>'+esc(t('docMembers'))+'</dt><dd>'+(members.length?members.map(function(m){ return esc(m.name)+' ('+esc(roleName(m.role))+')'; }).join('<br>'):esc(t('docEmpty')))+'</dd>'+
+    '<dt>'+esc(t('docMembers'))+'</dt><dd>'+(members.length?members.map(function(m){ return esc(dispName(m))+(m.user?' · '+esc(userLocal(m.user)):'')+' ('+esc(roleName(m.role))+')'; }).join('<br>'):esc(t('docEmpty')))+'</dd>'+
     (g.course?'<dt>'+esc(t('docCourse'))+'</dt><dd>'+esc(g.course)+'</dd>':'')+(g.school?'<dt>'+esc(t('docSchool'))+'</dt><dd>'+esc(g.school)+'</dd>':'')+
     (g.teacher?'<dt>'+esc(t('docTeacher'))+'</dt><dd>'+esc(g.teacher)+'</dd>':'')+(g.date?'<dt>'+esc(t('docDate'))+'</dt><dd>'+fmtDate(g.date)+'</dd>':'')+'</dl></div>';
   h+='<h2>'+esc(t('docToc'))+'</h2><ol class="toc">'+secs.map(function(x){ return '<li>'+md(x)+'</li>'; }).join('')+'</ol>';
@@ -1715,8 +1808,8 @@ function buildDoc(forWord){
     var sm=members.filter(function(m){ var r=D.eval.self[m.id]; return r&&r.s.some(function(x){ return x>0; }); });
     h+=H2(md(ec.selfT));
     if(sm.length){
-      h+='<table><thead><tr><th>'+esc(t('docCrit'))+'</th>'+sm.map(function(m){ return '<th>'+esc(m.name)+'</th>'; }).join('')+'</tr></thead><tbody>'+ec.selfCrit.map(function(cr,i){ return '<tr><td>'+md(cr)+'</td>'+sm.map(function(m){ var v=D.eval.self[m.id].s[i]; return '<td>'+(v?v+' · '+md(ec.levels[v-1]):'—')+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table>';
-      sm.forEach(function(m){ var r=D.eval.self[m.id]; h+='<h3>'+esc(m.name)+'</h3><p><b>'+md(ec.best)+':</b> '+(r.best?esc(r.best):'<span class="empty">'+esc(t('docEmpty'))+'</span>')+'</p><p><b>'+md(ec.improve)+':</b> '+(r.improve?esc(r.improve):'<span class="empty">'+esc(t('docEmpty'))+'</span>')+'</p>'; });
+      h+='<table><thead><tr><th>'+esc(t('docCrit'))+'</th>'+sm.map(function(m){ return '<th>'+esc(dispName(m))+'</th>'; }).join('')+'</tr></thead><tbody>'+ec.selfCrit.map(function(cr,i){ return '<tr><td>'+(CODES('self')[i]?'['+esc(CODES('self')[i])+'] ':'')+md(cr)+'</td>'+sm.map(function(m){ var v=D.eval.self[m.id].s[i]; return '<td>'+(v?v+' · '+md(ec.levels[v-1]):'—')+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table>';
+      sm.forEach(function(m){ var r=D.eval.self[m.id]; h+='<h3>'+esc(dispName(m))+'</h3><p><b>'+md(ec.best)+':</b> '+(r.best?esc(r.best):'<span class="empty">'+esc(t('docEmpty'))+'</span>')+'</p><p><b>'+md(ec.improve)+':</b> '+(r.improve?esc(r.improve):'<span class="empty">'+esc(t('docEmpty'))+'</span>')+'</p>'; });
     } else h+=empty;
   }
   if(dOn) h+=H2(md(t('annex')))+(diary.length?'<table><thead><tr>'+t('docDiaryCols').map(function(x){ return '<th>'+esc(x)+'</th>'; }).join('')+'</tr></thead><tbody>'+diary.map(function(e,i){
@@ -1817,7 +1910,7 @@ function peerRec(rid,tid){ var p=D.eval.peer[rid]; if(!p) p=D.eval.peer[rid]={do
 function rubricHTML(kind,scores,key,idBase){
   return (X().evalc[kind]||[]).map(function(c,i){
     var name=idBase+'_'+i;
-    return '<div class="crit" role="radiogroup" aria-label="'+esc((i+1)+'. '+c)+'"><div class="ctext">'+(i+1)+'. '+bp('evalc.'+kind+'.'+i)+'</div><div class="lvls">'+[1,2,3,4].map(function(n){
+    return '<div class="crit" role="radiogroup" aria-label="'+esc((i+1)+'. '+c)+'"><div class="ctext">'+(i+1)+'. '+codeChip(kind==='selfCrit'?'self':'peer',i)+bp('evalc.'+kind+'.'+i)+'</div><div class="lvls">'+[1,2,3,4].map(function(n){
       var lid=name+'_'+n; return '<label class="lvl" for="'+lid+'"><input type="radio" id="'+lid+'" name="'+name+'" value="'+n+'" data-score="'+key+'|'+i+'"'+(scores[i]===n?' checked':'')+'><b>'+n+'</b><span>'+bp('evalc.levels.'+(n-1))+'</span></label>'; }).join('')+'</div></div>';
   }).join('');
 }
@@ -1829,14 +1922,14 @@ function renderEval(){
   if(evalRater&&!ms.some(function(m){ return m.id===evalRater; })) evalRater=null;
   var h='<article class="card"><header class="page-head"><div class="phase">'+esc(t('tabEval'))+'</div><h1>'+bt('evalTitle')+'</h1><p>'+bp('evalc.lead')+'</p></header><div class="body">';
   if(!ms.length){
-    h+='<div class="box info"><p style="margin:0 0 10px">'+bt('evalNoNames')+'</p><button class="btn main small" type="button" id="goGroup">'+esc(t('goGroup'))+' →</button></div>';
+    h+='<div class="box info"><p style="margin:0 0 10px">'+bt('evalNoNames')+'</p>'+((tabOn('diary')||tabOn('memo'))?'<button class="btn main small" type="button" id="goGroup">'+esc(t('goGroup'))+' →</button>':'')+'</div>';
   } else {
     if(selfOn()){
     h+='<section class="panel-sec"><h2 class="sec" style="margin:0">'+bp('evalc.selfT')+'</h2><p class="note" style="margin:0">'+bp('evalc.selfLead')+'</p>';
-    h+='<div class="field"><span class="lab">'+bt('selfWho')+'</span><div class="who">'+ms.map(function(m){ var r=D.eval.self[m.id]; return '<button type="button" data-selfm="'+m.id+'" aria-pressed="'+(evalSelf===m.id)+'">'+esc(m.name)+(r&&r.done?' <span class="ok">✔</span>':'')+'</button>'; }).join('')+'</div></div><span class="msg" id="selfMsg" role="status"></span>';
+    h+='<div class="field"><span class="lab">'+bt('selfWho')+'</span><div class="who">'+ms.map(function(m){ var r=D.eval.self[m.id]; return '<button type="button" data-selfm="'+m.id+'" aria-pressed="'+(evalSelf===m.id)+'">'+esc(dispName(m))+(r&&r.done?' <span class="ok">✔</span>':'')+'</button>'; }).join('')+'</div></div><span class="msg" id="selfMsg" role="status"></span>';
     if(evalSelf){
       var r=selfRec(evalSelf), m=ms.filter(function(x){ return x.id===evalSelf; })[0];
-      h+='<div class="peer"><h3 class="sub" style="margin:0">'+esc(m.name)+'</h3>'+rubricHTML('selfCrit',r.s,'self|'+evalSelf,'es_'+evalSelf)+
+      h+='<div class="peer"><h3 class="sub" style="margin:0">'+esc(dispName(m))+'</h3>'+rubricHTML('selfCrit',r.s,'self|'+evalSelf,'es_'+evalSelf)+
         '<div class="grid2">'+evArea('ev_best_'+evalSelf,bp('evalc.best'),r.best,'self|'+evalSelf+'|best')+evArea('ev_imp_'+evalSelf,bp('evalc.improve'),r.improve,'self|'+evalSelf+'|improve')+'</div>'+
         '<div class="row"><button class="btn main" type="button" data-saveself="'+evalSelf+'" id="saveSelf">'+esc(t('selfSave'))+'</button><span class="msg" id="selfMsg2" role="status"></span></div></div>';
     }
@@ -1846,14 +1939,14 @@ function renderEval(){
     h+='<section class="panel-sec"><h2 class="sec" style="margin:0">'+bp('evalc.peerT')+'</h2><p class="note" style="margin:0">'+bp('evalc.peerLead')+'</p><div class="box info"><p style="margin:0">'+bp('evalc.privacy')+'</p></div>';
     if(ms.length<2) h+='<p class="note">'+esc(t('peerNone'))+'</p>';
     else{
-      h+='<div class="field"><span class="lab">'+bt('peerWho')+'</span><div class="who">'+ms.map(function(m){ var p=D.eval.peer[m.id]; return '<button type="button" data-rater="'+m.id+'" aria-pressed="'+(evalRater===m.id)+'">'+esc(m.name)+(p&&p.done?' <span class="ok">✔</span>':'')+'</button>'; }).join('')+'</div></div>';
+      h+='<div class="field"><span class="lab">'+bt('peerWho')+'</span><div class="who">'+ms.map(function(m){ var p=D.eval.peer[m.id]; return '<button type="button" data-rater="'+m.id+'" aria-pressed="'+(evalRater===m.id)+'">'+esc(dispName(m))+(p&&p.done?' <span class="ok">✔</span>':'')+'</button>'; }).join('')+'</div></div>';
       if(evalRater){
         var pr=D.eval.peer[evalRater];
         if(pr&&pr.done&&!evalEdit){
           h+='<div class="box tip"><p style="margin:0 0 10px">'+esc(t('peerDone'))+'</p><button class="btn ghost small" type="button" id="peerChange">'+esc(t('peerChange'))+'</button></div><span class="msg" id="peerMsg" role="status"></span>';
         } else {
           ms.forEach(function(o){ if(o.id===evalRater) return; var x=peerRec(evalRater,o.id);
-            h+='<div class="peer"><h3 class="sub" style="margin:0">'+esc(o.name)+'</h3>'+rubricHTML('peerCrit',x.s,'peer|'+evalRater+'|'+o.id,'ep_'+evalRater+'_'+o.id)+
+            h+='<div class="peer"><h3 class="sub" style="margin:0">'+esc(dispName(o))+'</h3>'+rubricHTML('peerCrit',x.s,'peer|'+evalRater+'|'+o.id,'ep_'+evalRater+'_'+o.id)+
               '<div class="grid2">'+evArea('ev_pos_'+evalRater+'_'+o.id,bp('evalc.peerPos'),x.pos,'peer|'+evalRater+'|'+o.id+'|pos')+evArea('ev_tip_'+evalRater+'_'+o.id,bp('evalc.peerTip'),x.tip,'peer|'+evalRater+'|'+o.id+'|tip')+'</div></div>'; });
           h+='<div class="row"><button class="btn main" type="button" data-savepeer="'+evalRater+'" id="savePeer">'+esc(t('peerSave'))+'</button><span class="msg" id="peerMsg" role="status"></span></div>';
         }
@@ -1861,10 +1954,39 @@ function renderEval(){
     }
     h+='</section>';
     }
+    h+=deliverBlock(ms);
   }
+  if(!tabOn('diary')&&!tabOn('memo')) h=h.replace('<div class="body">','<div class="body">'+groupBlock());
   h+=backupBlock()+'</div></article>';
   elWrap.innerHTML=h;
 }
+function renderHelp(){
+  elWrap.className='wrap single';
+  var st=X().howto||[], en=BI()?(CUR.en.howto||[]):[];
+  function two(a,b){ var h=md(fillDom(a)); if(BI()&&typeof b==='string'&&b&&b!==a) h+=EN(md(fillDom(b))); return h; }
+  var h='<article class="card"><header class="page-head"><div class="phase">'+esc(t('tabHelp'))+'</div><h1>'+bt('helpTitle')+'</h1><p>'+bt('helpLead')+'</p></header><div class="body"><ol class="hsteps">';
+  st.forEach(function(s,i){ var e=en[i]||[]; h+='<li class="hstep"><div style="min-width:0"><h3>'+two(s[0],e[0])+'</h3><p>'+two(s[1],e[1])+'</p></div></li>'; });
+  h+='</ol><div class="row"><button class="btn main" type="button" id="goGroup">'+esc(t('helpGo'))+' →</button></div></div></article>';
+  elWrap.innerHTML=h;
+}
+/* ---------- Entrega de la evaluación al profesor ---------- */
+function deliverMissing(ms){
+  var a=[], nu=ms.filter(function(m){ return !m.user; }).map(dispName);
+  var ns=selfOn()?ms.filter(function(m){ var r=D.eval.self[m.id]; return !(r&&r.done); }).map(dispName):[];
+  var np=(peerOn()&&ms.length>1)?ms.filter(function(m){ var r=D.eval.peer[m.id]; return !(r&&r.done); }).map(dispName):[];
+  if(nu.length) a.push(t('deliverNoUser').replace('{n}',nu.join(', ')));
+  if(ns.length) a.push(t('deliverNoSelf').replace('{n}',ns.join(', ')));
+  if(np.length) a.push(t('deliverNoPeer').replace('{n}',np.join(', ')));
+  return a;
+}
+function deliverBlock(ms){
+  var miss=deliverMissing(ms);
+  return '<section class="panel-sec"><h2 class="sec" style="margin:0">'+bt('deliverT')+'</h2><p class="note" style="margin:0">'+bt('deliverLead')+'</p>'+
+    (miss.length?'<p class="msg err" style="margin:0">'+esc(t('deliverMissing')+' '+miss.join('; ')+'.')+'</p>':'')+
+    '<div class="row"><button class="btn main" type="button" id="deliverBtn">'+esc(t('deliverBtn'))+'</button><span class="msg" id="deliverMsg" role="status"></span></div></section>';
+}
+function slugName(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)||'grupo'; }
+function exportDelivery(){ var o=clone(D); delete o.settings; o.draft=null; o.draftFor=null; o.kind='entrega'; o.exportedAt=new Date().toISOString(); o.meta={domain:DOMAIN(),evalName:META.evalName||''}; return JSON.stringify(o); }
 function missingIdx(scores,n){ var m=[]; for(var i=0;i<n;i++) if(!(scores[i]>0)) m.push(i+1); return m; }
 
 /* ===================================================================
@@ -1932,7 +2054,7 @@ function renderTeacherGate(){
   }
   elWrap.innerHTML=h;
 }
-var tsub='edit', tgid='s0', tlang='es', TGROUPS=[], tgk=0;
+var tsub='guide', tgid='s0', tlang='es', TGROUPS=[], tgk=0;
 function tGroup(){ var g=SCHEMA.filter(function(x){ return x.id===tgid; })[0]; if(!g){ g=SCHEMA[0]; tgid=g.id; } return g; }
 function groupLabel(g){ return g.step!=null&&g.id.charAt(0)==='s'?(g.step+'. '+CUR.es.steps[g.step].title):g.label; }
 function curVal(f,l){ var v=getPath(CUR[l],f.path); return v===undefined?defVal(f,l):v; }
@@ -1984,11 +2106,50 @@ function renderTeacher(){
   if(!isUnlocked()) return renderTeacherGate();
   elWrap.className='wrap single wide';
   var h='<article class="card tcard"><header class="page-head"><div class="phase">Modo profesor</div><h1>Panel del profesor</h1><p>Cambia los textos de la guía, revisa la evaluación de los grupos y publica los cambios para el alumnado.</p></header><div class="body">';
-  h+='<div class="seg subtabs" role="group" aria-label="Secciones del panel">'+[['edit','Editar textos'],['opts','Opciones del alumnado'],['eval','Evaluación de los grupos'],['pub','Publicar los cambios']].map(function(x){ return '<button type="button" data-tsub="'+x[0]+'" aria-pressed="'+(tsub===x[0])+'">'+x[1]+'</button>'; }).join('')+'</div>';
+  h+='<div class="seg subtabs" role="group" aria-label="Secciones del panel">'+[['guide','Guía de uso'],['edit','Editar textos'],['opts','Opciones del alumnado'],['eval','Evaluación de los grupos'],['pub','Publicar los cambios']].map(function(x){ return '<button type="button" data-tsub="'+x[0]+'" aria-pressed="'+(tsub===x[0])+'">'+x[1]+'</button>'; }).join('')+'</div>';
   h+=tStatusHTML();
-  h+=(tsub==='edit'?tEditHTML():tsub==='opts'?tOptsHTML():tsub==='eval'?tEvalHTML():tPubHTML());
+  h+=(tsub==='guide'?tGuideHTML():tsub==='edit'?tEditHTML():tsub==='opts'?tOptsHTML():tsub==='eval'?tEvalHTML():tPubHTML());
   h+='<div class="row"><button class="btn ghost small" type="button" data-view="guide">Salir del panel del profesor</button><button class="btn ghost small" type="button" id="tLock">Bloquear el panel</button></div></div></article>';
   elWrap.innerHTML=h;
+}
+function tGuideHTML(){
+  var dom=DOMAIN()?'@'+DOMAIN():'(sin dominio)', pub=!!published().meta.pass;
+  function sec(title,body){ return '<section class="panel-sec"><h3>'+title+'</h3>'+body+'</section>'; }
+  function go(sub,label){ return '<button class="btn ghost small" type="button" data-tsub="'+sub+'">'+label+' →</button>'; }
+  return '<div class="tguide">'+
+  '<div class="flow">'+[['1. Preparar','Contraseña, dominio, criterios, listas y partes visibles.'],['2. En el taller','El alumnado sigue la guía y rellena el diario y la memoria.'],['3. Entregar','Cada grupo sube a Classroom el PDF de la memoria y su archivo de evaluación.'],['4. Revisar','Cargas aquí los archivos y ves los resultados.'],['5. Taller Flow','Descargas un archivo y lo importas en Documentación.']].map(function(x){ return '<div><b>'+x[0]+'</b>'+x[1]+'</div>'; }).join('')+'</div>'+
+  sec('1. Antes de empezar (solo una vez)','<ol>'+
+    '<li><b>Contraseña:</b> '+(pub?'ya está publicada y protege el panel en todos los ordenadores.':'<span class="warnTxt">todavía no está publicada</span>: ve a «Publicar los cambios», descarga textos.json y súbelo a GitHub.')+'</li>'+
+    '<li><b>Opciones del alumnado:</b> revisa el <b>dominio del correo</b> (ahora: <code>'+esc(dom)+'</code>), escribe la <b>evaluación</b> y los <b>códigos de los criterios curriculares</b> de cada pregunta, crea las <b>listas para elegir</b> (profesores, cursos) y desmarca las <b>partes</b> que no vayáis a trabajar.</li>'+
+    '<li><b>Editar textos</b> (opcional): cambia instrucciones, avisos o preguntas de la evaluación, en español y en inglés.</li>'+
+    '<li><b>Publicar los cambios:</b> descarga <code>textos.json</code> y súbelo a GitHub, junto a index.html. En uno o dos minutos lo verá el alumnado.</li></ol>'+
+    '<div class="row">'+go('opts','Opciones del alumnado')+go('pub','Publicar los cambios')+'</div>')+
+  sec('2. Primera sesión con el alumnado','<ol>'+
+    '<li>Que abran la pestaña <b>Cómo se usa</b>: explica los pasos con sus palabras.</li>'+
+    '<li>En <b>Datos del grupo</b> (pestaña Diario de taller), cada componente escribe su <b>usuario del centro</b> (sin <code>'+esc(dom)+'</code>), su nombre y su papel. Si sale un aviso rojo (usuario repetido, con espacios o con tildes), que lo corrijan en el momento.</li>'+
+    '<li>Recuérdales que todo se guarda en ese ordenador: si cambian de equipo, <b>Guardar copia (archivo)</b> al terminar y <b>Cargar copia</b> en el siguiente.</li></ol>')+
+  sec('3. Al final del proyecto: qué entregan en Classroom','<ul>'+
+    '<li><b>Memoria técnica:</b> «Imprimir o guardar en PDF» y suben el PDF.</li>'+
+    '<li><b>Evaluación:</b> cada alumno hace su autoevaluación y después la coevaluación, por turnos y sin que miren los demás. Al terminar, una persona del grupo pulsa <b>Descargar archivo para el profesor</b> y sube ese archivo <code>.json</code>.</li>'+
+    '<li><b>Consejo:</b> crea en Classroom una tarea «Evaluación del organizador». Para descargar todos los archivos de golpe, abre la carpeta de la tarea en Drive, selecciónalos y descárgalos.</li></ul>')+
+  sec('4. Ver los resultados','<ol>'+
+    '<li>Ve a <b>Evaluación de los grupos</b> y pulsa <b>Cargar archivos de los grupos</b>. Selecciona todos los <code>.json</code> a la vez. Si cargas dos veces el mismo grupo, se sustituye.</li>'+
+    '<li>Para cada grupo verás: un resumen, una tabla por alumno con la <b>nota de autoevaluación</b> y la de <b>coevaluación recibida</b> (sobre 10), una tabla por <b>criterio</b> con los niveles de 1 a 4 en colores y los <b>comentarios</b>.</li>'+
+    '<li><b>Nota sobre 10</b> = media de la escala ÷ 4 × 10. Por ejemplo, una media de 3 da un 7,5.</li>'+
+    '<li><b>Avisos:</b> alumnos sin usuario, evaluaciones sin terminar, coevaluaciones que faltan y diferencias grandes (2,5 puntos o más) entre lo que se pone el alumno y lo que le ponen sus compañeros.</li>'+
+    '<li><b>Descargar para Excel</b> genera una hoja con todos los datos y comentarios.</li></ol><div class="row">'+go('eval','Evaluación de los grupos')+'</div>')+
+  sec('5. Pasar los datos a Taller Flow','<ol>'+
+    '<li><b>Una vez por curso, en Taller Flow:</b> Gestión → Alumnos → <b>Pegar usuarios del centro</b>. Pega una lista con el nombre y el correo de cada alumno (por ejemplo, copiada de Classroom o de una hoja de cálculo) y revisa las coincidencias antes de guardar.</li>'+
+    '<li><b>Aquí:</b> en Evaluación de los grupos, pulsa <b>Descargar para Taller Flow</b>.</li>'+
+    '<li><b>En Taller Flow:</b> Documentación → <b>Importar evaluación de la guía</b>. Elige el proyecto, carga el archivo, revisa la vista previa (alumnos reconocidos, sin usuario y sin equipo) y pulsa <b>Importar</b>.</li>'+
+    '<li>Se guardan en el equipo de documentación de cada alumno la nota de <b>autoevaluación</b> y la de <b>coevaluación</b> (sobre 10), con el detalle por criterio y sus códigos. La nota final de documentación la sigues poniendo tú en «Evaluar».</li></ol>'+
+    '<p class="note">Para que un alumno se pueda importar, tiene que estar en un equipo de documentación de ese proyecto en Taller Flow (se crea desde una sesión, con el botón «Documentación» de su mesa). Si no lo está, la vista previa te lo indica.</p>')+
+  sec('6. Problemas frecuentes','<ul>'+
+    '<li><b>Un alumno escribió mal su usuario:</b> que el grupo lo corrija en Datos del grupo y vuelva a descargar el archivo. Al cargarlo, sustituye al anterior.</li>'+
+    '<li><b>Han perdido los datos:</b> si guardaron copia, «Cargar copia». El archivo para el profesor no sirve como copia porque no lleva las imágenes.</li>'+
+    '<li><b>Privacidad de la coevaluación:</b> las respuestas no se ven al guardar, pero están en ese ordenador. Para coevaluaciones delicadas, que cada alumno la haga sin el resto delante.</li>'+
+    '<li><b>Has olvidado la contraseña:</b> en GitHub, abre textos.json, borra el bloque <code>"pass"</code> y guarda. Al volver a entrar podrás crear otra.</li></ul>')+
+  '</div>';
 }
 function tEditHTML(){
   var g=tGroup();
@@ -2057,12 +2218,21 @@ function tOptsHTML(){
     [['teacher','Profesor/a','Ana Martínez&#10;Luis García'],['course','Curso y grupo','1.º ESO A&#10;1.º ESO B'],['school','Centro','IES …'],['name','Nombre del grupo','Grupo 1&#10;Grupo 2']].map(function(f){
       return '<div class="field"><label for="opt_'+f[0]+'">'+f[1]+' <span class="note" id="optn_'+f[0]+'">'+optCount(op[f[0]])+'</span></label><textarea id="opt_'+f[0]+'" data-opt="'+f[0]+'" rows="6" maxlength="5000" placeholder="'+f[2]+'">'+esc((op[f[0]]||[]).join('\n'))+'</textarea></div>'; }).join('')+'</div></section>';
   h+='<section class="panel-sec"><h2 class="sec" style="margin:0">Partes visibles para el alumnado</h2><p class="note" style="margin:0">Desmarca lo que no vayáis a trabajar. No se borra nada: si lo vuelves a marcar, aparece otra vez con lo que el alumnado hubiera guardado.</p>'+
-    '<div class="pills">'+[['diary','Diario de taller'],['memo','Memoria técnica'],['eval','Evaluación (pestaña entera)'],['self','Autoevaluación'],['peer','Coevaluación']].map(function(o){ return '<label class="pill"><input type="checkbox" data-hide="'+o[0]+'"'+(hd[o[0]]?'':' checked')+'>'+o[1]+'</label>'; }).join('')+'</div>'+
+    '<div class="pills">'+[['diary','Diario de taller'],['memo','Memoria técnica'],['eval','Evaluación (pestaña entera)'],['self','Autoevaluación'],['peer','Coevaluación'],['help','Cómo se usa']].map(function(o){ return '<label class="pill"><input type="checkbox" data-hide="'+o[0]+'"'+(hd[o[0]]?'':' checked')+'>'+o[1]+'</label>'; }).join('')+'</div>'+
     '<h3 class="sub" style="margin:4px 0 0">Pasos de la guía</h3><div class="pills">'+CUR.es.steps.map(function(x,i){ if(i===0) return ''; return '<label class="pill"><input type="checkbox" data-hidestep="'+x.id+'"'+((hd.steps||[]).indexOf(x.id)>=0?'':' checked')+'>'+i+'. '+md(x.title)+'</label>'; }).join('')+'</div>'+
     '<p class="note" style="margin:0">El paso 0 siempre se muestra. Los pasos ocultos tampoco cuentan para la barra de progreso ni aparecen en el diario ni en la memoria.</p></section>';
+  h+='<section class="panel-sec"><h2 class="sec" style="margin:0">Cuenta del alumnado</h2><p class="note" style="margin:0">El alumnado escribe solo su usuario (lo que va antes de la arroba). Para formar el correo que reconoce Taller Flow se añade este dominio. Si lo dejas vacío, no se añade nada.</p>'+
+    '<div class="field" style="max-width:420px"><label for="optDomain">Dominio del correo del centro</label><div class="userbox"><span>@</span><input type="text" id="optDomain" class="inp" data-metadomain value="'+esc(DOMAIN())+'" maxlength="80" autocomplete="off" autocapitalize="none" spellcheck="false"></div></div></section>';
+  h+='<section class="panel-sec"><h2 class="sec" style="margin:0">Evaluación y criterios curriculares</h2><p class="note" style="margin:0">Escribe el código de cada criterio de evaluación, el mismo que tienes en Taller Flow (por ejemplo, <code>1.1</code>). El alumnado lo verá junto a cada pregunta y se enviará a Taller Flow. Para cambiar el texto de las preguntas, ve a «Editar textos» → «Autoevaluación y coevaluación».</p>'+
+    '<div class="field" style="max-width:420px"><label for="optEval">Evaluación</label><input type="text" id="optEval" class="inp" data-metaeval value="'+esc(m.evalName||'')+'" maxlength="60" placeholder="1.ª evaluación"></div>'+
+    codeGrid('self',CUR.es.evalc.selfCrit,'Autoevaluación')+codeGrid('peer',CUR.es.evalc.peerCrit,'Coevaluación')+'</section>';
   h+='<form class="panel-sec" id="tChange" autocomplete="off" novalidate><h2 class="sec" style="margin:0">Contraseña del panel</h2><p class="note" style="margin:0">Para cambiarla, escribe la nueva dos veces. Después publica textos.json para que valga en todos los ordenadores.</p>'+passFields('tChg')+'<div class="row"><button class="btn ghost" type="submit">Cambiar la contraseña</button></div><p class="msg" id="tChgMsg" role="status"></p></form>';
   h+='<p class="note" style="margin:0">Estos cambios se publican igual que los textos: en «Publicar los cambios», con textos.json.</p>';
   return h;
+}
+function codeGrid(k,crits,title){
+  return '<h3 class="sub" style="margin:6px 0 0">'+esc(title)+'</h3><div class="codegrid"><span class="phead">Criterio</span><span class="phead">Código del criterio</span>'+
+    crits.map(function(cr,i){ return '<label class="ctx" for="code_'+k+'_'+i+'">'+(i+1)+'. '+md(cr)+'</label><input type="text" class="inp" id="code_'+k+'_'+i+'" data-code="'+k+'|'+i+'" value="'+esc(CODES(k)[i]||'')+'" maxlength="24" placeholder="p. ej. 1.1" autocomplete="off">'; }).join('')+'</div>';
 }
 function exportHtml(){
   var json=JSON.stringify(effective()).replace(/</g,'\\u003c');
@@ -2072,56 +2242,113 @@ function exportHtml(){
 }
 /* --- resultados de evaluación --- */
 function avg(a){ var x=(a||[]).filter(function(n){ return n>0; }); return x.length?x.reduce(function(s,n){ return s+n; },0)/x.length:null; }
-function fmtN(n){ return n==null?'—':n.toFixed(1).replace('.',','); }
+function fmtN(n){ return n==null?'—':(Math.round(n*10)/10).toFixed(1).replace('.',','); }
+function r2(n){ return n==null?null:Math.round(n*100)/100; }
 function roleEs(r){ var rs=CUR.es.ui.roles; return rs[r]||rs.other; }
+function sigOf(d){ return d.group.members.map(function(m){ return m.id; }).sort().join(','); }
 function groupSources(){ var arr=[]; if(D.group.members.some(named)) arr.push({src:'Este ordenador',data:D,local:true}); return arr.concat(TGROUPS); }
 function memberStats(d,m){
-  var ec=CUR.es.evalc, sr=d.eval.self[m.id]||null;
-  var o={selfS:sr?sr.s:[],selfDone:!!(sr&&sr.done),best:sr?sr.best:'',improve:sr?sr.improve:'',peers:[]};
-  o.selfAvg=sr?avg(sr.s.slice(0,ec.selfCrit.length)):null;
+  var ec=CUR.es.evalc, nS=ec.selfCrit.length, nP=ec.peerCrit.length, sr=d.eval.self[m.id]||null;
+  var o={selfS:sr?sr.s.slice(0,nS):[],selfDone:!!(sr&&sr.done),best:sr?sr.best:'',improve:sr?sr.improve:'',peers:[]};
+  o.selfAvg=sr?avg(o.selfS):null; o.selfN10=n10(o.selfAvg);
   Object.keys(d.eval.peer).forEach(function(rid){ if(rid===m.id) return; var p=d.eval.peer[rid]; if(!p||!p.done) return; var x=p.r[m.id]; if(!x) return;
-    var rm=d.group.members.filter(function(z){ return z.id===rid; })[0]; if(!rm) return; o.peers.push({rater:rm.name||'?',s:x.s,pos:x.pos,tip:x.tip}); });
-  var all=[]; o.peers.forEach(function(p){ all=all.concat(p.s.slice(0,ec.peerCrit.length)); });
-  o.peerAvg=avg(all); o.peerN=o.peers.length;
+    var rm=d.group.members.filter(function(z){ return z.id===rid; })[0]; if(!rm||!named(rm)) return; o.peers.push({rater:dispName(rm),s:x.s.slice(0,nP),pos:x.pos,tip:x.tip}); });
+  var all=[]; o.peers.forEach(function(p){ all=all.concat(p.s); });
+  o.peerAvg=avg(all); o.peerN10=n10(o.peerAvg); o.peerN=o.peers.length;
   o.peerCrit=ec.peerCrit.map(function(c,i){ return avg(o.peers.map(function(p){ return p.s[i]||0; })); });
+  o.gap=(o.selfN10!=null&&o.peerN10!=null)?Math.round((o.selfN10-o.peerN10)*10)/10:null;
   return o;
 }
+function lvCell(v){ v=+v||0; return v>0?'<span class="lv lv'+v+'" title="'+esc(plainTxt(CUR.es.evalc.levels[v-1]||''))+'">'+v+'</span>':'<span class="lv lv0">—</span>'; }
+function lvAvgCell(a){ if(a==null) return '<span class="lv lv0">—</span>'; var k=Math.max(1,Math.min(4,Math.round(a))); return '<span class="lv lv'+k+'">'+fmtN(a)+'</span>'; }
+function gbCell(x){ if(x==null) return '<span class="gb gbx">—</span>'; var c=x<5?'gb0':x<6?'gb5':x<7?'gb6':x<9?'gb7':'gb9'; return '<span class="gb '+c+'">'+fmtN(x)+'</span>'; }
+function rstat(n,l){ return '<div class="rstat"><b>'+esc(String(n))+'</b><span>'+esc(l)+'</span></div>'; }
+function legendHTML(){
+  var ec=CUR.es.evalc;
+  return '<div class="legend-row"><b>Escala:</b>'+[1,2,3,4].map(function(n){ return '<span>'+lvCell(n)+' '+esc(plainTxt(ec.levels[n-1]))+'</span>'; }).join('')+'</div>'+
+    '<div class="legend-row"><b>Nota sobre 10</b> = media ÷ 4 × 10 (1 → 2,5 · 2 → 5 · 3 → 7,5 · 4 → 10):'+gbCell(4)+gbCell(5.5)+gbCell(6.5)+gbCell(8)+gbCell(9.5)+'</div>';
+}
 function tEvalHTML(){
-  var src=groupSources(), ec=CUR.es.evalc;
-  var h='<section class="panel-sec"><h2 class="sec" style="margin:0">Resultados de autoevaluación y coevaluación</h2><p class="note" style="margin:0">Aquí ves los datos de este ordenador. Para ver otros grupos, pide a cada grupo su copia de seguridad (botón «Guardar copia (archivo)») y cárgalas aquí. Los archivos solo se leen para mostrarte los resultados: no se guardan.</p><div class="row"><button class="btn ghost small" type="button" id="tAddGroups">Cargar copias de grupos (.json)</button>'+(src.length?'<button class="btn main small" type="button" id="tCsv">Descargar resultados para Excel (.csv)</button>':'')+'</div><p class="msg" id="tEvalMsg" role="status"></p><p class="note" style="margin:0">Escala: 1 = '+esc(ec.levels[0])+' · 2 = '+esc(ec.levels[1])+' · 3 = '+esc(ec.levels[2])+' · 4 = '+esc(ec.levels[3])+'.</p></section>';
-  if(!src.length) h+='<p class="note">Todavía no hay grupos con datos.</p>';
-  src.forEach(function(g){
-    var d=g.data, ms=d.group.members.filter(named);
-    h+='<section class="panel-sec"><div class="row" style="justify-content:space-between"><h3 class="sub" style="margin:0">'+esc(d.group.name||g.src)+'</h3>'+(g.local?'<span class="badge">Este ordenador</span>':'<button class="btn ghost small" type="button" data-tremg="'+g.k+'">Quitar</button>')+'</div>';
-    h+='<p class="note" style="margin:0">'+esc(g.src)+' · Guía completada: '+totalsFor(d.checks)+' % · Entradas del diario: '+d.diary.length+'</p>';
-    h+='<div class="tbl"><table><thead><tr><th>Alumno/a</th><th>Papel</th><th>Autoevaluación (media)</th><th>Coevaluación recibida (media)</th><th>Compañeros que le han evaluado</th></tr></thead><tbody>';
-    ms.forEach(function(m){ var s=memberStats(d,m); h+='<tr><td>'+esc(m.name)+'</td><td>'+esc(roleEs(m.role))+'</td><td class="num">'+fmtN(s.selfAvg)+(s.selfAvg!=null&&!s.selfDone?' <span class="note">(sin terminar)</span>':'')+'</td><td class="num">'+fmtN(s.peerAvg)+'</td><td class="num">'+s.peerN+' de '+(ms.length-1)+'</td></tr>'; });
-    h+='</tbody></table></div>';
-    ms.forEach(function(m){ var s=memberStats(d,m);
-      h+='<details class="tdet"><summary>Detalle de '+esc(m.name)+'</summary><div class="tdet-in">';
-      h+='<h4>Autoevaluación</h4><ul>'+ec.selfCrit.map(function(c,i){ return '<li>'+md(c)+' <b>'+(s.selfS[i]||'—')+'</b></li>'; }).join('')+'</ul>';
-      h+='<p><b>'+md(ec.best)+':</b> '+(s.best?esc(s.best):'—')+'</p><p><b>'+md(ec.improve)+':</b> '+(s.improve?esc(s.improve):'—')+'</p>';
-      h+='<h4>Coevaluación recibida (media)</h4><ul>'+ec.peerCrit.map(function(c,i){ return '<li>'+md(c)+' <b>'+fmtN(s.peerCrit[i])+'</b></li>'; }).join('')+'</ul>';
-      h+='<h4>Comentarios de sus compañeros</h4>'+(s.peers.length?'<ul>'+s.peers.map(function(p){ return '<li><b>'+esc(p.rater)+':</b> '+(p.pos?esc(p.pos):'—')+(p.tip?' · <i>Consejo:</i> '+esc(p.tip):'')+'</li>'; }).join('')+'</ul>':'<p>—</p>');
-      h+='</div></details>'; });
-    h+='</section>';
-  });
+  var src=groupSources(), nAll=0, nUser=0, nSelf=0, nPeer=0, users={}, dupU=[];
+  src.forEach(function(g){ var ms=g.data.group.members.filter(named); ms.forEach(function(m){ nAll++; var s=memberStats(g.data,m);
+    if(m.user){ nUser++; var k=userLocal(m.user); if(users[k]&&dupU.indexOf(k)<0) dupU.push(k); users[k]=1; }
+    if(s.selfDone) nSelf++; if(ms.length>1&&s.peerN>=ms.length-1) nPeer++; }); });
+  var h='<section class="panel-sec"><h2 class="sec" style="margin:0">Resultados de la autoevaluación y la coevaluación</h2>'+
+    '<p class="note" style="margin:0">Cada grupo entrega en Classroom su archivo (botón «Descargar archivo para el profesor» de la pestaña Evaluación) o su copia de seguridad. Descárgalos y cárgalos aquí todos a la vez. Los archivos solo se leen: no se guardan en este navegador.</p>'+
+    '<div class="row"><button class="btn main small" type="button" id="tAddGroups">Cargar archivos de los grupos (.json)</button>'+(src.length?'<button class="btn ghost small" type="button" id="tTF">Descargar para Taller Flow</button><button class="btn ghost small" type="button" id="tCsv">Descargar para Excel (.csv)</button>':'')+'</div>'+
+    '<p class="msg" id="tEvalMsg" role="status"></p>'+legendHTML()+'</section>';
+  if(!src.length) return h+'<p class="note">Todavía no hay grupos con datos. Carga los archivos que te han entregado los grupos.</p>';
+  h+='<div class="rstats">'+rstat(src.length,src.length===1?'grupo':'grupos')+rstat(nAll,'alumnos')+rstat(nUser+' / '+nAll,'con usuario del centro')+rstat(nSelf+' / '+nAll,'autoevaluaciones terminadas')+rstat(nPeer+' / '+nAll,'evaluados por todo su grupo')+'</div>';
+  if(dupU.length||nUser<nAll) h+='<div class="box warn"><h3>Revisa antes de pasar los datos a Taller Flow</h3><ul>'+
+    (nUser<nAll?'<li>'+(nAll-nUser)+' alumno(s) sin usuario del centro. Taller Flow no podrá reconocerlos. Aparecen marcados en su grupo: pide al grupo que lo escriba y vuelva a descargar el archivo.</li>':'')+
+    (dupU.length?'<li>Usuarios que aparecen en más de un grupo: '+esc(dupU.join(', '))+'. Puede que un alumno haya escrito mal su usuario.</li>':'')+'</ul></div>';
+  src.forEach(function(g){ h+=groupResultHTML(g); });
   return h;
+}
+function groupResultHTML(g){
+  var d=g.data, ec=CUR.es.evalc, ms=d.group.members.filter(named), st=ms.map(function(m){ return memberStats(d,m); });
+  var sd=st.filter(function(s){ return s.selfDone; }).length, pd=ms.filter(function(m){ var p=d.eval.peer[m.id]; return p&&p.done; }).length;
+  var h='<section class="panel-sec rgroup"><div class="row" style="justify-content:space-between;align-items:flex-start"><div style="min-width:0"><h3>'+esc(d.group.name||'Grupo sin nombre')+'</h3><p class="note" style="margin:2px 0 0">'+esc([d.group.course,d.group.teacher,g.local?'Datos de este ordenador':'Archivo: '+g.src].filter(Boolean).join(' · '))+'</p></div>'+
+    (g.local?'<span class="badge">Este ordenador</span>':'<button class="btn ghost small" type="button" data-tremg="'+g.k+'">Quitar</button>')+'</div>';
+  h+='<div class="rstats">'+rstat(ms.length,'componentes')+rstat(totalsFor(d.checks)+' %','de la guía completada')+rstat(d.diary.length,'entradas del diario')+rstat(sd+' / '+ms.length,'autoevaluaciones terminadas')+rstat(pd+' / '+ms.length,'han hecho la coevaluación')+'</div>';
+  h+='<div class="tbl rtbl"><table><thead><tr><th>Alumno/a</th><th>Usuario</th><th>Papel</th><th class="c">Autoevaluación<br>nota /10</th><th class="c">Coevaluación recibida<br>nota /10</th><th class="c">Le han evaluado</th><th>Avisos</th></tr></thead><tbody>';
+  ms.forEach(function(m,i){ var s=st[i], w=[];
+    if(!m.user) w.push('<span class="warnchip">Sin usuario</span>'); else if(!USER_RE.test(m.user)) w.push('<span class="warnchip">Usuario no válido</span>');
+    if(s.selfAvg==null) w.push('<span class="warnchip">Sin autoevaluación</span>'); else if(!s.selfDone) w.push('<span class="warnchip">Autoevaluación sin terminar</span>');
+    if(ms.length>1&&s.peerN<ms.length-1) w.push('<span class="warnchip">Faltan '+(ms.length-1-s.peerN)+' coevaluación(es)</span>');
+    if(s.gap!=null&&Math.abs(s.gap)>=2.5) w.push('<span class="warnchip">Se pone '+fmtN(Math.abs(s.gap))+' puntos '+(s.gap>0?'más':'menos')+' que su grupo</span>');
+    h+='<tr><td><b>'+esc(dispName(m))+'</b></td><td><code>'+esc(m.user?userLocal(m.user):'—')+'</code></td><td>'+esc(roleEs(m.role))+'</td>'+
+      '<td class="c">'+gbCell(s.selfN10)+(s.selfAvg!=null?' <span class="note">('+fmtN(s.selfAvg)+')</span>':'')+'</td>'+
+      '<td class="c">'+gbCell(s.peerN10)+(s.peerAvg!=null?' <span class="note">('+fmtN(s.peerAvg)+')</span>':'')+'</td>'+
+      '<td class="c">'+s.peerN+' de '+Math.max(0,ms.length-1)+'</td><td>'+(w.join('')||'<span class="okchip">Completo</span>')+'</td></tr>'; });
+  h+='</tbody></table></div><p class="note" style="margin:0">Entre paréntesis, la media en la escala de 1 a 4.</p>';
+  function critTable(title,kind,crits,valOf,n10Of,open){
+    var t2='<details class="tdet"'+(open?' open':'')+'><summary>'+title+'</summary><div class="tbl rtbl" style="margin-top:8px"><table><thead><tr><th class="crt">Criterio</th>'+ms.map(function(m){ return '<th class="c">'+esc(dispName(m))+'</th>'; }).join('')+'<th class="c">Media del grupo</th></tr></thead><tbody>';
+    crits.forEach(function(c,ci){ var vals=st.map(function(s){ return valOf(s,ci); });
+      t2+='<tr><td class="crt">'+(ci+1)+'. '+codeChip(kind,ci)+md(c)+'</td>'+vals.map(function(v){ return '<td class="c">'+(kind==='self'?lvCell(v):lvAvgCell(v))+'</td>'; }).join('')+'<td class="c">'+lvAvgCell(avg(vals.map(function(v){ return v||0; })))+'</td></tr>'; });
+    var notes=st.map(n10Of);
+    t2+='</tbody><tfoot><tr><td>Nota sobre 10</td>'+notes.map(function(x){ return '<td class="c">'+gbCell(x)+'</td>'; }).join('')+'<td class="c">'+gbCell(avg(notes.map(function(x){ return x||0; })))+'</td></tr></tfoot></table></div></details>';
+    return t2;
+  }
+  h+=critTable('Autoevaluación por criterio','self',ec.selfCrit,function(s,ci){ return s.selfS[ci]||0; },function(s){ return s.selfN10; },true);
+  if(ms.length>1) h+=critTable('Coevaluación recibida por criterio (media de lo que le han puesto sus compañeros)','peer',ec.peerCrit,function(s,ci){ return s.peerCrit[ci]; },function(s){ return s.peerN10; },true);
+  h+='<details class="tdet"><summary>Comentarios de cada alumno</summary><div class="ccards" style="margin-top:8px">'+ms.map(function(m,i){ var s=st[i];
+    return '<div class="ccard"><h4>'+esc(dispName(m))+'</h4><p><b>'+md(ec.best)+':</b> '+(s.best?esc(s.best):'—')+'</p><p><b>'+md(ec.improve)+':</b> '+(s.improve?esc(s.improve):'—')+'</p><p><b>Lo que dicen sus compañeros:</b></p>'+
+      (s.peers.length?'<ul>'+s.peers.map(function(p){ return '<li><b>'+esc(p.rater)+':</b> '+(p.pos?esc(p.pos):'—')+(p.tip?' · <i>Consejo:</i> '+esc(p.tip):'')+'</li>'; }).join('')+'</ul>':'<p class="note">Todavía nadie le ha evaluado.</p>')+'</div>'; }).join('')+'</div></details>';
+  return h+'</section>';
 }
 function csvCell(v){ v=v==null?'':String(v); if(/^[=+\-@\t\r]/.test(v)) v="'"+v; return '"'+v.replace(/"/g,'""')+'"'; }
 function buildCsv(){
-  var ec=CUR.es.evalc, head=['Grupo','Alumno/a','Papel','Autoevaluación (media)','Autoevaluación terminada','Coevaluación recibida (media)','Compañeros que le han evaluado'];
-  ec.selfCrit.forEach(function(c,i){ head.push('Auto '+(i+1)+'. '+c); });
-  ec.peerCrit.forEach(function(c,i){ head.push('Co '+(i+1)+'. '+c); });
+  var ec=CUR.es.evalc, cs=CODES('self'), cp=CODES('peer');
+  var head=['Grupo','Curso','Alumno/a','Usuario','Correo','Papel','Autoevaluación terminada','Autoevaluación (media 1-4)','Autoevaluación (nota /10)','Coevaluación recibida (media 1-4)','Coevaluación recibida (nota /10)','Compañeros que le han evaluado'];
+  ec.selfCrit.forEach(function(c,i){ head.push('Auto '+(i+1)+(cs[i]?' ['+cs[i]+']':'')+'. '+plainTxt(c)); });
+  ec.peerCrit.forEach(function(c,i){ head.push('Co '+(i+1)+(cp[i]?' ['+cp[i]+']':'')+'. '+plainTxt(c)); });
   head.push('Lo que mejor ha hecho','Lo que tiene que mejorar','Comentarios de sus compañeros');
   var rows=[head];
   groupSources().forEach(function(g){ var d=g.data; d.group.members.filter(named).forEach(function(m){ var s=memberStats(d,m);
-    var r=[d.group.name||g.src,m.name,roleEs(m.role),s.selfAvg==null?'':fmtN(s.selfAvg),s.selfDone?'Sí':'No',s.peerAvg==null?'':fmtN(s.peerAvg),s.peerN];
+    var r=[d.group.name||g.src,d.group.course,dispName(m),userLocal(m.user),userEmail(m.user),roleEs(m.role),s.selfDone?'Sí':'No',s.selfAvg==null?'':fmtN(s.selfAvg),s.selfN10==null?'':fmtN(s.selfN10),s.peerAvg==null?'':fmtN(s.peerAvg),s.peerN10==null?'':fmtN(s.peerN10),s.peerN];
     ec.selfCrit.forEach(function(c,i){ r.push(s.selfS[i]||''); });
     ec.peerCrit.forEach(function(c,i){ r.push(s.peerCrit[i]==null?'':fmtN(s.peerCrit[i])); });
     r.push(s.best,s.improve,s.peers.map(function(p){ return p.rater+': '+[p.pos,p.tip?'Consejo: '+p.tip:''].filter(Boolean).join(' / '); }).join(' | '));
     rows.push(r); }); });
   return '﻿'+rows.map(function(r){ return r.map(csvCell).join(';'); }).join('\r\n');
+}
+/* Archivo para importar en Taller Flow (Documentación → Importar evaluación de la guía) */
+function buildTF(){
+  var ec=CUR.es.evalc, cs=CODES('self'), cp=CODES('peer'), alumnos=[], avisos=[], seen={};
+  groupSources().forEach(function(g){ var d=g.data, ms=d.group.members.filter(named);
+    ms.forEach(function(m){ var s=memberStats(d,m), u=m.user, gname=d.group.name||g.src;
+      if(!u) avisos.push('Sin usuario: '+dispName(m)+' ('+gname+')');
+      else { var k=userLocal(u); if(seen[k]) avisos.push('Usuario repetido: '+k); seen[k]=1; }
+      alumnos.push({usuario:userLocal(u),correo:userEmail(u),nombre:dispName(m),grupo:gname,curso:d.group.course||'',papel:roleEs(m.role),
+        autoevaluacion:{terminada:s.selfDone,valores:ec.selfCrit.map(function(c,i){ return s.selfS[i]||null; }),media:r2(s.selfAvg),nota:s.selfN10,mejor:s.best||'',mejorar:s.improve||''},
+        coevaluacion:{evaluadores:s.peerN,companeros:Math.max(0,ms.length-1),valores:ec.peerCrit.map(function(c,i){ return r2(s.peerCrit[i]); }),media:r2(s.peerAvg),nota:s.peerN10,
+          comentarios:s.peers.map(function(p){ return {de:p.rater,positivo:p.pos||'',consejo:p.tip||''}; })}}); }); });
+  return {formato:'tallerflow-guia-evaluacion',version:1,generado:new Date().toISOString(),
+    proyecto:plainTxt(CUR.es.ui.docProject),evaluacion:META.evalName||'',dominio:DOMAIN(),
+    escala:{min:1,max:4,niveles:ec.levels.map(plainTxt),conversion:'nota = media / 4 * 10'},
+    criterios:{autoevaluacion:ec.selfCrit.map(function(c,i){ return {n:i+1,texto:plainTxt(c),codigo:cs[i]||''}; }),coevaluacion:ec.peerCrit.map(function(c,i){ return {n:i+1,texto:plainTxt(c),codigo:cp[i]||''}; })},
+    alumnos:alumnos,avisos:avisos};
 }
 
 /* ===================================================================
@@ -2146,7 +2373,7 @@ function closeSettings(){ document.getElementById('drawer').hidden=true; var o=d
 /* ===================================================================
    14. EVENTOS
    =================================================================== */
-var HASHES={guide:null,diary:'diario',memo:'memoria',eval:'evaluacion',teacher:'profesor'};
+var HASHES={guide:null,diary:'diario',memo:'memoria',eval:'evaluacion',help:'ayuda',teacher:'profesor'};
 function setHash(h){ try{ history.replaceState(null,'','#'+h); }catch(e){} }
 function goStep(i,scroll){ cur=i; view='guide'; render(); setHash('paso-'+cur); if(scroll) window.scrollTo({top:0,behavior:'smooth'}); }
 function goView(v){
@@ -2178,9 +2405,9 @@ document.addEventListener('click',function(e){
   if((el=e.target.closest('[data-fig]'))){ if(!e.target.closest('.doc')) openLb(el.getAttribute('data-fig')); return; }
   if((el=e.target.closest('#reset'))){ twoStep(el,'reset',t('resetSure'),function(){ D.checks={}; save(); render(); }); return; }
   /* grupo */
-  if((el=e.target.closest('#addMem'))){ if(D.group.members.length<6){ D.group.members.push({id:newId(),name:'',role:'other'}); save(); pendingFocus='mem_n_'+(D.group.members.length-1); render(); } return; }
+  if((el=e.target.closest('#addMem'))){ if(D.group.members.length<6){ D.group.members.push({id:newId(),name:'',user:'',role:'other'}); save(); pendingFocus='mem_u_'+(D.group.members.length-1); render(); } return; }
   if((el=e.target.closest('[data-delmem]'))){ D.group.members.splice(parseInt(el.getAttribute('data-delmem'),10),1); save(); render(); return; }
-  if((el=e.target.closest('#goGroup'))){ goView('diary'); var gs=document.getElementById('groupSec'); if(gs) gs.scrollIntoView(); pendingFocus=null; var gn=document.getElementById('g_name'); if(gn) gn.focus({preventScroll:true}); return; }
+  if((el=e.target.closest('#goGroup'))){ goView(tabOn('diary')?'diary':tabOn('memo')?'memo':'eval'); var gs=document.getElementById('groupSec'); if(gs) gs.scrollIntoView(); pendingFocus=null; var gn=document.getElementById('g_name'); if(gn) gn.focus({preventScroll:true}); return; }
   /* diario */
   if((el=e.target.closest('#saveEntry'))){ saveEntryFromForm(); return; }
   if((el=e.target.closest('#cancelEntry'))){ editing=null; D.draft=null; D.draftFor=null; save(); gcImgs(); render(); return; }
@@ -2208,10 +2435,11 @@ document.addEventListener('click',function(e){
     r.done=true; r.at=Date.now(); var ok=save(); evalSelf=null; render(); flash('selfMsg',ok?t('selfSaved'):t('saveFail'),!ok); return; }
   if((el=e.target.closest('[data-savepeer]'))){
     var rid=el.getAttribute('data-savepeer'), n=X().evalc.peerCrit.length, lack=[];
-    D.group.members.filter(named).forEach(function(o){ if(o.id===rid) return; var m2=missingIdx(peerRec(rid,o.id).s,n); if(m2.length) lack.push(o.name+' ('+m2.join(', ')+')'); });
+    D.group.members.filter(named).forEach(function(o){ if(o.id===rid) return; var m2=missingIdx(peerRec(rid,o.id).s,n); if(m2.length) lack.push(dispName(o)+' ('+m2.join(', ')+')'); });
     if(lack.length){ flash('peerMsg',t('missing')+' '+lack.join(' · '),true); return; }
     var p=D.eval.peer[rid]; p.done=true; p.at=Date.now(); evalEdit=false; var ok2=save(); render(); flash('peerMsg',ok2?t('peerSaved'):t('saveFail'),!ok2); return; }
   /* copia */
+  if((el=e.target.closest('#deliverBtn'))){ if(download(t('fileDeliver')+'-'+slugName(D.group.name||D.group.members.filter(named).map(dispName).join('-'))+'-'+todayISO()+'.json','application/json',exportDelivery())) flash('deliverMsg',t('deliverOk')); else flash('deliverMsg',t('printFail'),true); return; }
   if((el=e.target.closest('#exportBtn'))){ if(!download(t('fileBackup')+'-'+todayISO()+'.json','application/json',exportData())) flash('backupMsg',t('printFail'),true); return; }
   if((el=e.target.closest('#importBtn'))){ document.getElementById('fileImport').click(); return; }
   if((el=e.target.closest('#confirmImport'))){ if(pendingImport){ var pk=pendingImport; pendingImport=null; var ids=Object.keys(pk.imgs), left=ids.length, bad=0;
@@ -2236,6 +2464,7 @@ document.addEventListener('click',function(e){
   if((el=e.target.closest('#tResetAll'))){ twoStep(el,'treset','¿Seguro? Pulsa otra vez',function(){ var mt=clone(effective().meta); DRAFT=emptyLayer(); DRAFT.meta=mt; saveDraft(); rebuild(); render(); flash('tPubMsg','Todos los textos han vuelto al original en el borrador. Publícalo para que lo vea el alumnado.'); }); return; }
   if((el=e.target.closest('#tAddGroups'))){ document.getElementById('fileGroups').click(); return; }
   if((el=e.target.closest('[data-tremg]'))){ var gk=+el.getAttribute('data-tremg'); TGROUPS=TGROUPS.filter(function(g){ return g.k!==gk; }); render(); return; }
+  if((el=e.target.closest('#tTF'))){ var tf=buildTF(); if(!download('taller-flow-evaluacion-'+todayISO()+'.json','application/json',JSON.stringify(tf,null,1))){ flash('tEvalMsg','No se ha podido descargar desde este visor.',true); return; } flash('tEvalMsg','Archivo para Taller Flow descargado: '+tf.alumnos.length+' alumnos.'+(tf.avisos.length?' Atención: '+tf.avisos.join(' · ')+'.':''),!!tf.avisos.length); return; }
   if((el=e.target.closest('#tCsv'))){ if(!download('evaluacion-'+todayISO()+'.csv','text/csv;charset=utf-8',buildCsv())) flash('tEvalMsg','No se ha podido descargar desde este visor.',true); return; }
 });
 
@@ -2277,6 +2506,7 @@ document.addEventListener('change',function(e){
   if(tg.id==='fileImport'){
     var f=tg.files&&tg.files[0]; tg.value=''; if(!f) return;
     readJsonFile(f,function(o){
+      if(o&&o.kind==='entrega'){ pendingImport=null; flash('backupMsg',t('importDeliverErr'),true); return; }
       if(!o||o.v!==2||typeof o.checks!=='object'){ pendingImport=null; flash('backupMsg',t('importErr'),true); return; }
       var mig={}, data=merge(blankData(),o,mig), imgs={};
       if(o._imgs&&typeof o._imgs==='object') Object.keys(o._imgs).forEach(function(id){ var v=o._imgs[id]; if(IMGID.test(id)&&typeof v==='string'&&IMGDATA.test(v)) imgs[id]=v; });
@@ -2292,10 +2522,15 @@ document.addEventListener('change',function(e){
     }); return; }
   if(tg.id==='fileGroups'){
     var files=[].slice.call(tg.files||[]); tg.value=''; if(!files.length) return;
-    var okN=0, bad=[], left=files.length;
+    var okN=0, bad=[], left=files.length, repl=0, same=0;
     files.forEach(function(file){ readJsonFile(file,function(o){
-      if(o&&o.v===2&&typeof o.checks==='object'){ TGROUPS.push({k:++tgk,src:file.name,data:merge(blankData(),o)}); okN++; } else bad.push(file.name);
-      left--; if(!left){ render(); flash('tEvalMsg',okN+' archivo(s) cargado(s).'+(bad.length?' No válidos: '+bad.join(', ')+'.':''),!!bad.length); }
+      if(o&&o.v===2&&typeof o.checks==='object'){
+        var gd=merge(blankData(),o), sg=sigOf(gd);
+        if(!gd.group.members.some(named)) bad.push(file.name+' (sin componentes)');
+        else if(D.group.members.some(named)&&sg===sigOf(D)) same++;
+        else { var before=TGROUPS.length; TGROUPS=TGROUPS.filter(function(x){ return sigOf(x.data)!==sg; }); if(TGROUPS.length<before) repl++; TGROUPS.push({k:++tgk,src:file.name,data:gd}); okN++; }
+      } else bad.push(file.name);
+      left--; if(!left){ render(); flash('tEvalMsg',okN+' archivo(s) cargado(s).'+(repl?' '+repl+' sustituía(n) a un archivo anterior del mismo grupo.':'')+(same?' '+same+' era(n) del grupo de este ordenador y no se repite(n).':'')+(bad.length?' No válidos: '+bad.join(', ')+'.':''),!!bad.length); }
     }); });
     return; }
 });
@@ -2307,12 +2542,17 @@ function fixHoles(){
 document.addEventListener('input',function(e){
   var tg=e.target, changed=false;
   if(tg.hasAttribute&&tg.hasAttribute('data-tp')){ onTField(tg.getAttribute('data-tp')); return; }
+  if(tg.matches('[data-metadomain]')){ var dv=tg.value.trim().toLowerCase().replace(/^@/,''); if(!/^[a-z0-9.-]{0,80}$/.test(dv)){ tg.style.borderColor='var(--warn)'; return; } tg.style.borderColor=''; ensureDraft(); DRAFT.meta.domain=dv; saveDraftSoon(); rebuild(); updateStatusLine(); renderTop(); return; }
+  if(tg.matches('[data-metaeval]')){ ensureDraft(); DRAFT.meta.evalName=tg.value.slice(0,60); saveDraftSoon(); rebuild(); updateStatusLine(); renderTop(); return; }
+  if(tg.matches('[data-code]')){ var cpp=tg.getAttribute('data-code').split('|'), ck=cpp[0], ci=parseInt(cpp[1],10); if((ck!=='self'&&ck!=='peer')||!(ci>=0&&ci<30)) return;
+    ensureDraft(); var cds=DRAFT.meta.codes=DRAFT.meta.codes||{}, arr=(cds[ck]||[]).slice(); while(arr.length<=ci) arr.push(''); arr[ci]=tg.value.trim().slice(0,24); cds[ck]=arr.slice(0,30);
+    saveDraftSoon(); rebuild(); updateStatusLine(); renderTop(); return; }
   if(tg.matches('textarea[data-opt]')){ var okk=tg.getAttribute('data-opt'); if(OPT_FIELDS.indexOf(okk)<0) return; ensureDraft(); var mo=DRAFT.meta.opts=DRAFT.meta.opts||{}, seen={}, lines=[];
     tg.value.split('\n').forEach(function(x){ x=x.trim().slice(0,120); if(x&&!seen[x]){ seen[x]=1; lines.push(x); } }); mo[okk]=lines.slice(0,40);
     saveDraftSoon(); rebuild(); var cn=document.getElementById('optn_'+okk); if(cn) cn.textContent=optCount(mo[okk]); updateStatusLine(); renderTop(); return; }
   if(tg.id&&/^e_(did|prob|sol|who|next)$/.test(tg.id)){ keepDraft(); return; }
   if(tg.matches('input[type=text][data-g]')){ D.group[tg.getAttribute('data-g')]=tg.value; changed=true; }
-  else if(tg.matches('input[type=text][data-mem]')){ var m=D.group.members[parseInt(tg.getAttribute('data-mem'),10)]; if(m){ m.name=tg.value; changed=true; } }
+  else if(tg.matches('input[type=text][data-mem]')){ var m=D.group.members[parseInt(tg.getAttribute('data-mem'),10)]; if(m){ if(tg.getAttribute('data-mf')==='user') m.user=normUser(tg.value); else m.name=tg.value; updateMemberWarn(); changed=true; } }
   else if(tg.matches('textarea[data-m]')){ D.memo[tg.getAttribute('data-m')]=tg.value; changed=true; }
   else if(tg.matches('input[data-icap]')){ var ic=tg.getAttribute('data-icap').split('|'), L3=imgList(ic[0]), it=L3&&L3[parseInt(ic[1],10)]; if(it){ it.cap=tg.value.slice(0,300); if(ic[0]==='diary'){ keepDraft(); return; } changed=true; } }
   else if(tg.matches('textarea[data-et]')){
@@ -2375,6 +2615,7 @@ function route(){
   else if(h==='#diario') view='diary';
   else if(h==='#memoria') view='memo';
   else if(h==='#evaluacion') view='eval';
+  else if(h==='#ayuda') view='help';
   else if(h==='#profesor') view='teacher';
   render();
 }
