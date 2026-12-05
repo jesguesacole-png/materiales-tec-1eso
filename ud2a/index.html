@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>U2 adaptada · Dibujar objetos</title>
-<meta name="description" content="Tecnología y Digitalización 1.º ESO · Unidad 2 · Versión adaptada">
+<title>U2 · Dibujar objetos</title>
+<meta name="description" content="Tecnología y Digitalización 1.º ESO · Unidad 2 · Paso a paso">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#16365c">
 <link rel="icon" href="icon-192.png">
@@ -407,6 +407,7 @@ a.ev-home:hover{box-shadow:0 4px 14px rgba(0,0,0,.08)}
   .paper + .paper{break-before:page; margin-top:0; border-top:0; padding-top:0}
   .rep-code svg{width:150px; height:150px}
 }
+.fe-ai{margin:10px 0 0;font-size:.82rem;color:#6b7785;text-align:center;font-style:italic}
 </style>
 </head>
 <body>
@@ -416,7 +417,7 @@ a.ev-home:hover{box-shadow:0 4px 14px rgba(0,0,0,.08)}
     <div class="top-row">
       <div class="brand">
         <small data-i18n="subject">Tecnología y Digitalización · 1.º ESO</small>
-        <b data-i18n="unitTitle">U2 adaptada · Dibujar objetos</b>
+        <b data-i18n="unitTitle">U2 · Dibujar objetos</b>
       </div>
       <div class="lang" role="group" aria-label="Idioma / Language">
         <button type="button" data-lang="es" aria-pressed="true">ES</button>
@@ -514,6 +515,7 @@ a.ev-home:hover{box-shadow:0 4px 14px rgba(0,0,0,.08)}
     <blockquote><p>«Todo buen regalo y todo don perfecto viene de arriba».</p><cite>Santiago 1,17</cite></blockquote>
     <blockquote><p>«Poned al servicio de los demás el carisma que cada uno ha recibido».</p><cite>1 Pedro 4,10</cite></blockquote>
     <div class="fe-sign">— Jesús</div>
+    <p class="fe-ai">Aplicación creada con ayuda de inteligencia artificial, pensada y desarrollada por Jesús.</p>
     <div class="fe-actions"><button type="button" class="fe-ok" id="feOk">Cerrar</button></div>
   </div>
 </div>
@@ -3076,18 +3078,18 @@ const UI = {
 };
 
 /* =========================================================
-   UNIT 2 · ADAPTED (alumnado con NEE y adaptación curricular significativa, PAP)
+   UNIT 2 · PASO A PASO
    Solo en español · lectura fácil · 6 apartados cortos · fichas breves y guiadas · taller «Colorea las vistas»
    Evaluación: 50 % trabajo en el taller · 50 % tareas y fichas (sin prueba escrita ni memoria técnica)
    Build: cat parts/u2aa.js parts/u2p.js parts/u2c.js parts/u2d.js parts/u2az.js > u2a.js
    ========================================================= */
 const UNIT = {
   num: 2, code: "U2A", codeTag: "A2", key: "u2ad", onlyLang: "es", hideViews: ["examen"],
-  title: { es: "U2 adaptada · Dibujar objetos", en: "U2 adaptada · Dibujar objetos" },
-  desc: "Tecnología y Digitalización 1.º ESO · Unidad 2 · Versión adaptada",
+  title: { es: "U2 · Dibujar objetos", en: "U2 · Dibujar objetos" },
+  desc: "Tecnología y Digitalización 1.º ESO · Unidad 2 · Paso a paso",
   ui: {
-    es: { unitTitle: "U2 adaptada · Dibujar objetos", heroKicker: "Unidad 2 · Versión adaptada", heroTitle: "Aprendo a dibujar objetos para poder fabricarlos" },
-    en: { unitTitle: "U2 adaptada · Dibujar objetos", heroKicker: "Unidad 2 · Versión adaptada", heroTitle: "Aprendo a dibujar objetos para poder fabricarlos" }
+    es: { unitTitle: "U2 · Dibujar objetos", heroKicker: "Unidad 2 · Paso a paso", heroTitle: "Aprendo a dibujar objetos para poder fabricarlos" },
+    en: { unitTitle: "U2 · Dibujar objetos", heroKicker: "Unidad 2 · Paso a paso", heroTitle: "Aprendo a dibujar objetos para poder fabricarlos" }
   },
   hero: L => `<div style="font-size:3rem;line-height:1.2">✏️ 📏 📐</div>
     <div style="font-family:var(--font-head);font-size:1.6rem;color:var(--orange);font-weight:700">Alzado · Planta · Perfil</div>`
@@ -3103,8 +3105,8 @@ UNIT.evalParts = [
 UNIT.evaluation = {
   crit: { "4.1":"TF", "2.2":"T", "6.1":"F" },
   sec: { draw:["4.1"], instr:["2.2","4.1"], lines:["4.1"], views:["4.1"], dims:["4.1"], paper:["4.1"] },
-  note: { es:"<b>Versión adaptada.</b> Esta unidad corresponde a una adaptación curricular significativa recogida en el Plan de Actuación Personalizado (PAP). Los criterios de la tabla son los de referencia del currículo; su concreción adaptada está en el PAP. No hay prueba escrita ni memoria técnica: se evalúa el <b>trabajo en el taller (50 %)</b> y las <b>tareas y fichas (50 %)</b>.",
-          en:"<b>Versión adaptada.</b> Esta unidad corresponde a una adaptación curricular significativa recogida en el Plan de Actuación Personalizado (PAP). Los criterios de la tabla son los de referencia del currículo; su concreción adaptada está en el PAP. No hay prueba escrita ni memoria técnica: se evalúa el <b>trabajo en el taller (50 %)</b> y las <b>tareas y fichas (50 %)</b>." }
+  note: { es:"<b>Recuerda:</b> no hay examen. Tu nota sale del <b>trabajo en el taller (50 %)</b> y de las <b>tareas y fichas (50 %)</b>.",
+          en:"<b>Recuerda:</b> no hay examen. Tu nota sale del <b>trabajo en el taller (50 %)</b> y de las <b>tareas y fichas (50 %)</b>." }
 };
 
 /* ---------- helpers (Spanish only; the engine needs es/en, so both are the same) ---------- */
