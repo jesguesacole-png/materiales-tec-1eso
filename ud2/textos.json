@@ -1,12 +1,14 @@
 {
- "unidad": "U2",
- "titulo": "U2 · Expresión y Comunicación Gráfica",
- "fecha": "2026-11-18T23:48:22.009Z",
+ "unidad": "U3",
+ "titulo": "U3 · Materiales Técnicos",
+ "fecha": "2026-12-09T00:43:18.537Z",
  "cambios": [],
  "ocultos": [
-  "cad",
-  "project",
-  "summary"
+  "wood2",
+  "nonfer",
+  "stone",
+  "textiles",
+  "project"
  ],
  "abierto": true
 }
