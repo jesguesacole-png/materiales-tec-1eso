@@ -1,7 +1,7 @@
 {
  "unidad": "U3",
  "titulo": "U3 · Materiales Técnicos",
- "fecha": "2026-12-09T00:32:27.099Z",
+ "fecha": "2026-12-10T00:26:18.156Z",
  "cambios": [],
  "ocultos": [
   "wood2",
@@ -10,5 +10,5 @@
   "textiles",
   "project"
  ],
- "abierto": false
+ "abierto": true
 }
