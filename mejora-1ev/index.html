@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trabajo de mejora de nota · 1.ª evaluación · Tecnología y Digitalización 1.º ESO</title>
+<meta name="description" content="Trabajo de mejora de nota de la 1.ª evaluación (Unidades 1 y 2) · Tecnología y Digitalización 1.º ESO">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#16365c;--blue:#1f6fb2;--blue-soft:#e8f1fa;--orange:#e8710a;--orange-soft:#fdf0e4;--green:#1e8a4c;--green-soft:#e6f4ec;
+ --red:#c62828;--ink:#1d2733;--muted:#5b6876;--line:#c9d6e3;--paper:#f6f8fb;--card:#fff;
+ --font-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+ --font-head:"Barlow Condensed","Arial Narrow",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);color:var(--ink);background:var(--paper);font-size:18px;line-height:1.6}
+html[lang="es"] [lang="en"]:not(html),html[lang="en"] [lang="es"]:not(html){display:none!important}
+.wrap{padding:0 clamp(16px,3vw,48px)}
+header.top{background:var(--navy);color:#fff}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:22px;padding-bottom:22px}
+header.top small{display:block;opacity:.85;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem}
+header.top h1{font-family:var(--font-head);font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.1;margin:4px 0 2px;color:#fff}
+header.top p{margin:0;opacity:.9}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:inherit;font-weight:700;
+ font-size:.95rem;padding:8px 16px;border-radius:999px;cursor:pointer}
+.btn:hover{background:rgba(255,255,255,.12)}
+.btn[aria-pressed="true"]{background:#fff;color:var(--navy);border-color:#fff}
+.btn:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+nav.toc{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav.toc .wrap{display:flex;gap:6px 18px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+nav.toc a{color:var(--navy);text-decoration:none;font-weight:700;font-size:.95rem;padding:2px 0;border-bottom:2px solid transparent}
+nav.toc a:hover,nav.toc a:focus-visible{border-bottom-color:var(--orange);outline:none}
+main.wrap{padding-top:26px;padding-bottom:30px}
+section{margin:0 0 34px;scroll-margin-top:64px}
+h2{font-family:var(--font-head);font-size:2rem;color:var(--navy);margin:0 0 12px;line-height:1.15}
+h3{font-family:var(--font-head);font-size:1.45rem;color:var(--navy);margin:22px 0 8px}
+.lead{font-size:1.12rem;max-width:80ch}
+.deadline{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--orange-soft);border:2px solid var(--orange);border-radius:14px;padding:14px 18px;margin:16px 0}
+.deadline b.big{font-family:var(--font-head);font-size:1.5rem;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.box h3{margin-top:0}
+.box ul,.box ol{margin:0;padding-left:1.3em}
+.box li{margin:4px 0}
+.rule{background:#fff;border:3px solid var(--red);border-radius:16px;padding:18px 22px;margin:18px 0}
+.rule h3{margin:0 0 6px;color:var(--red)}
+.sample{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:12px}
+.sheet{background:#fffef8;border:1px solid #d8d2bd;border-radius:6px;padding:14px 18px;font-style:italic;font-size:1.02rem;line-height:1.55}
+.sheet .q,.sheet .a{padding:4px 0;border-bottom:1px solid #dfe8f2}
+.sheet .q{font-weight:700}
+.sheet .q{color:var(--red)} .sheet .a{color:#1a3fa0}
+.sheet .q.g{color:var(--green)}
+.tag{font-family:var(--font-body);font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);line-height:1.4;margin-bottom:6px}
+.part{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;padding:3px 14px;font-weight:700;font-size:.9rem;margin:6px 0 10px}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:16px}
+.task{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:12px;padding:14px 18px 16px}
+.task.u2{border-left-color:var(--green)}
+.task h4{margin:0 0 2px;font-family:var(--font-head);font-size:1.35rem;color:var(--navy);line-height:1.2}
+.task .meta{font-size:.85rem;color:var(--muted);margin-bottom:8px}
+.task ol,.task ul{margin:6px 0 0;padding-left:1.3em}
+.task li{margin:5px 0}
+.task p{margin:6px 0}
+.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:.95rem;background:#fff}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:7px 10px;font-weight:700}
+.tbl td{border:1px solid var(--line);padding:7px 10px;vertical-align:top}
+.tbl tr:nth-child(even) td{background:#f8fafc}
+.tbl td:last-child:empty{min-width:30%}
+.tbl td.n{text-align:center;font-weight:700;white-space:nowrap}
+.tbl tfoot td{font-weight:700;background:var(--blue-soft)!important}
+.scroll{overflow-x:auto}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.check label{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.check input{width:22px;height:22px;margin-top:3px;accent-color:var(--green);flex:none}
+.check input:checked + span{color:var(--muted);text-decoration:line-through}
+.progress{margin:10px 0 0;font-weight:700;color:var(--navy)}
+.note{border-left:6px solid var(--blue);background:var(--blue-soft);padding:10px 14px;border-radius:8px;margin:12px 0}
+footer{border-top:1px solid var(--line);background:#fff;padding-top:14px}
+@media (max-width:600px){body{font-size:17px}h2{font-size:1.7rem}}
+@media print{
+ body{background:#fff;font-size:12pt}
+ .tbl th,.part,.tbl tfoot td,.rule,.deadline{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header.top{background:#fff;color:#000;border-bottom:2px solid #000}
+ header.top h1,header.top small,header.top p{color:#000}
+ .tools,nav.toc,footer{display:none!important}
+ .task,.box,.rule,.tbl tr{break-inside:avoid}
+ .check input{display:none}
+ .check label::before{content:"☐";font-size:1.1rem}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div>
+    <small>Tecnología y Digitalización · 1.º ESO</small>
+    <h1><span lang="es">Trabajo de mejora de nota · 1.ª evaluación</span><span lang="en">Grade improvement project · 1st term</span></h1>
+    <p><span lang="es">Unidad 1: la tecnología y el proceso tecnológico · Unidad 2: expresión y comunicación técnica</span><span lang="en">Unit 1: technology and the technological process · Unit 2: technical expression and communication</span></p>
+  </div>
+  <div class="tools">
+    <button type="button" class="btn" data-lang="es" aria-pressed="true">Español</button>
+    <button type="button" class="btn" data-lang="en" aria-pressed="false">English</button>
+    <button type="button" class="btn" id="printBtn">🖨️ <span lang="es">Imprimir</span><span lang="en">Print</span></button>
+  </div>
+</div></header>
+
+<nav class="toc" aria-label="Índice"><div class="wrap">
+  <a href="#instrucciones"><span lang="es">Instrucciones</span><span lang="en">Instructions</span></a>
+  <a href="#reto"><span lang="es">El reto</span><span lang="en">The challenge</span></a>
+  <a href="#comprueba"><span lang="es">Antes de entregar</span><span lang="en">Before you hand it in</span></a>
+  <a href="#rubrica"><span lang="es">Rúbrica</span><span lang="en">Rubric</span></a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="instrucciones">
+  <h2><span lang="es">Instrucciones generales</span><span lang="en">General instructions</span></h2>
+  <p class="lead" lang="es">Este trabajo es <b>voluntario</b> y es solo para quien <b>ha aprobado la 1.ª evaluación</b> y quiere mejorar su nota. Vas a diseñar, tú solo, un objeto que resuelva un problema real, y a documentarlo como en un proyecto de verdad. Exige más esfuerzo que el trabajo de recuperación: empieza pronto.</p>
+  <p class="lead" lang="en">This project is <b>optional</b> and only for students who <b>have passed the 1st term</b> and want to improve their mark. You are going to design, on your own, an object that solves a real problem, and document it like a real project. It takes more effort than the make-up project: start early.</p>
+
+  <div class="deadline">
+    <span>📅</span>
+    <span lang="es"><b>Entrega:</b> en tu clase de Tecnología de la semana del <b class="big">18 al 22 de enero de 2027</b>, en papel y en mano.</span>
+    <span lang="en"><b>Deadline:</b> in your Technology lesson in the week of <b class="big">18–22 January 2027</b>, on paper and in person.</span>
+  </div>
+
+  <div class="grid">
+    <div class="box">
+      <h3><span lang="es">1. Antes de empezar</span><span lang="en">1. Before you start</span></h3>
+      <ul lang="es">
+        <li>Piensa en un <b>problema real</b> de tu casa o de tu clase que se pueda resolver con un objeto sencillo (de madera, cartón o materiales reutilizados).</li>
+        <li><b>Antes del 8 de enero de 2027</b>, cuéntale a tu profesor tu problema en un comentario privado en Classroom. Él te confirmará que sirve.</li>
+        <li>No vale repetir el organizador que hicisteis en el taller ni copiar un objeto que ya tengas en casa: tiene que ser <b>tu propio diseño</b>.</li>
+      </ul>
+      <ul lang="en">
+        <li>Think of a <b>real problem</b> at home or in your classroom that can be solved with a simple object (made of wood, cardboard or reused materials).</li>
+        <li><b>Before 8 January 2027</b>, tell your teacher about your problem in a private comment on Classroom. Your teacher will confirm that it is suitable.</li>
+        <li>You cannot repeat the organiser you made in the workshop or copy an object you already have at home: it must be <b>your own design</b>.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3><span lang="es">2. Cómo tiene que ser el trabajo</span><span lang="en">2. What your work must look like</span></h3>
+      <ul lang="es">
+        <li>Folios blancos <b>DIN A4</b>, escritos <b>solo por una cara</b> y <b>todo a mano</b>. No se admite nada impreso ni hecho a ordenador.</li>
+        <li>Cada apartado empieza en una hoja nueva. Copia su <b>título y lo que se pide</b> con bolígrafo <b style="color:var(--red)">rojo</b> o <b style="color:var(--green)">verde</b>, y escribe tu trabajo con bolígrafo <b style="color:#1a3fa0">azul</b> o <b>negro</b>. Los dibujos, a lápiz.</li>
+        <li>Si usas información de internet o de una tienda, <b>escribe de dónde la has sacado</b> (nombre de la tienda o de la página web).</li>
+        <li>Pon tu <b>nombre y grupo</b> en cada hoja y entrega las hojas <b>en orden, grapadas</b> o en una funda.</li>
+      </ul>
+      <ul lang="en">
+        <li>White <b>A4</b> sheets, written <b>on one side only</b> and <b>entirely by hand</b>. Nothing printed or made on a computer is accepted.</li>
+        <li>Each section starts on a new sheet. Copy its <b>title and what you are asked to do</b> in <b style="color:var(--red)">red</b> or <b style="color:var(--green)">green</b> pen, and write your work in <b style="color:#1a3fa0">blue</b> or <b>black</b> pen. Drawings in pencil.</li>
+        <li>If you use information from the internet or from a shop, <b>write where you found it</b> (the name of the shop or website).</li>
+        <li>Write your <b>name and class</b> on every sheet and hand in the sheets <b>in order, stapled</b> or in a plastic sleeve.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3><span lang="es">3. Cómo cuenta en tu nota</span><span lang="en">3. How it counts towards your mark</span></h3>
+      <ul lang="es">
+        <li>El trabajo se corrige con la <a href="#rubrica">rúbrica</a>, sobre 10.</li>
+        <li><b>Puede subir tu nota de la 1.ª evaluación, pero nunca la baja.</b></li>
+      </ul>
+      <ul lang="en">
+        <li>The project is marked with the <a href="#rubrica">rubric</a>, out of 10.</li>
+        <li><b>It can raise your 1st-term mark, but it can never lower it.</b></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rule">
+    <h3><span lang="es">🗣️ Defensa oral obligatoria</span><span lang="en">🗣️ Compulsory oral defence</span></h3>
+    <p lang="es" style="margin:0">Al entregarlo, explicarás tu trabajo al profesor en 2 o 3 minutos y responderás a sus preguntas. <b>Si no sabes explicar tu propio trabajo, no se tendrá en cuenta.</b></p>
+    <p lang="en" style="margin:0">When you hand it in, you will explain your work to your teacher in 2 or 3 minutes and answer their questions. <b>If you cannot explain your own work, it will not count.</b></p>
+  </div>
+</section>
+
+<section id="reto">
+  <h2><span lang="es">El reto: diseña un objeto que resuelva un problema real</span><span lang="en">The challenge: design an object that solves a real problem</span></h2>
+  <p lang="es">Sigue el proceso tecnológico desde el problema hasta el plano. Tu dossier tendrá una portada (título de tu proyecto, nombre, grupo y un dibujo de tu objeto) y estos 8 apartados.</p>
+  <p lang="en">Follow the technological process from the problem to the technical drawing. Your dossier will have a cover page (title of your project, name, class and a drawing of your object) and these 8 sections.</p>
+  <div class="tasks">
+
+    <article class="task">
+      <h4><span lang="es">Apartado 1 · El problema</span><span lang="en">Section 1 · The problem</span></h4>
+      <div class="meta"><span lang="es">1 hoja</span><span lang="en">1 sheet</span></div>
+      <ol lang="es">
+        <li>Describe el problema: dónde ocurre, a quién afecta y por qué es un problema. Haz un dibujo del sitio.</li>
+        <li>Escribe una lista de <b>4 o 5 condiciones</b> que debe cumplir tu solución. Por ejemplo: medidas máximas, material, que sea fácil de limpiar, que cueste menos de 5 €.</li>
+      </ol>
+      <ol lang="en">
+        <li>Describe the problem: where it happens, who it affects and why it is a problem. Draw the place.</li>
+        <li>Write a list of <b>4 or 5 requirements</b> your solution must meet. For example: maximum size, material, easy to clean, costs less than €5.</li>
+      </ol>
+    </article>
+
+    <article class="task">
+      <h4><span lang="es">Apartado 2 · Investigación</span><span lang="en">Section 2 · Research</span></h4>
+      <div class="meta"><span lang="es">1 o 2 hojas</span><span lang="en">1 or 2 sheets</span></div>
+      <ol lang="es">
+        <li>Busca <b>3 objetos que ya existan</b> y resuelvan un problema parecido. De cada uno: dibujo, precio, dónde lo has encontrado, ventajas e inconvenientes.</li>
+        <li>Elige uno y analízalo con <b>las 5 lupas</b> (anatómico, técnico, funcional, estético y económico-social).</li>
+      </ol>
+      <ol lang="en">
+        <li>Find <b>3 objects that already exist</b> and solve a similar problem. For each one: drawing, price, where you found it, advantages and disadvantages.</li>
+        <li>Choose one and analyse it with <b>the 5 magnifying glasses</b> (anatomical, technical, functional, aesthetic and socio-economic).</li>
+      </ol>
+    </article>
+
+    <article class="task">
+      <h4><span lang="es">Apartado 3 · Ideas y elección</span><span lang="en">Section 3 · Ideas and choice</span></h4>
+      <div class="meta"><span lang="es">1 o 2 hojas</span><span lang="en">1 or 2 sheets</span></div>
+      <ol lang="es">
+        <li>Haz <b>3 bocetos de ideas diferentes</b> para tu objeto, a mano alzada.</li>
+        <li>Haz una <b>tabla de decisión</b>: puntúa de 1 a 5 cada idea en cada una de tus condiciones del apartado 1 y suma los puntos.</li>
+        <li>Explica qué idea eliges y por qué.</li>
+      </ol>
+      <ol lang="en">
+        <li>Make <b>3 sketches of different ideas</b> for your object, freehand.</li>
+        <li>Make a <b>decision table</b>: score each idea from 1 to 5 on each of your requirements from section 1 and add up the points.</li>
+        <li>Explain which idea you choose and why.</li>
+      </ol>
+      <div class="scroll">
+      <table class="tbl" lang="es"><thead><tr><th>Condición</th><th>Idea A</th><th>Idea B</th><th>Idea C</th></tr></thead><tbody>
+        <tr><td>Condición 1</td><td>1–5</td><td>1–5</td><td>1–5</td></tr>
+        <tr><td>Condición 2</td><td>…</td><td>…</td><td>…</td></tr>
+      </tbody><tfoot><tr><td>Total</td><td></td><td></td><td></td></tr></tfoot></table>
+      <table class="tbl" lang="en"><thead><tr><th>Requirement</th><th>Idea A</th><th>Idea B</th><th>Idea C</th></tr></thead><tbody>
+        <tr><td>Requirement 1</td><td>1–5</td><td>1–5</td><td>1–5</td></tr>
+        <tr><td>Requirement 2</td><td>…</td><td>…</td><td>…</td></tr>
+      </tbody><tfoot><tr><td>Total</td><td></td><td></td><td></td></tr></tfoot></table>
+      </div>
+    </article>
+
+    <article class="task u2">
+      <h4><span lang="es">Apartado 4 · Croquis acotado</span><span lang="en">Section 4 · Dimensioned sketch</span></h4>
+      <div class="meta"><span lang="es">1 hoja</span><span lang="en">1 sheet</span></div>
+      <p lang="es">Dibuja a mano alzada las vistas de tu objeto (alzado, planta y perfil izquierdo), proporcionadas y con todas las medidas en milímetros.</p>
+      <p lang="en">Draw the views of your object freehand (front view, top view and left side view), in proportion and with all the measurements in millimetres.</p>
+    </article>
+
+    <article class="task u2">
+      <h4><span lang="es">Apartado 5 · Plano</span><span lang="en">Section 5 · Technical drawing</span></h4>
+      <div class="meta"><span lang="es">1 hoja DIN A4</span><span lang="en">1 A4 sheet</span></div>
+      <ol lang="es">
+        <li>Margen a 10 mm y cajetín completo (título, nombre y grupo, fecha, escala y número de plano).</li>
+        <li>Las 3 vistas en el sistema europeo, alineadas, con instrumentos y los tipos de línea correctos.</li>
+        <li>Acotación completa y correcta.</li>
+        <li>Una escala adecuada. En la parte de atrás, explica por qué la has elegido y haz el cálculo de 3 medidas.</li>
+      </ol>
+      <ol lang="en">
+        <li>Border 10 mm from the edge and a complete title block (title, name and class, date, scale and drawing number).</li>
+        <li>The 3 views in the European system, aligned, drawn with instruments and the correct line types.</li>
+        <li>Complete and correct dimensions.</li>
+        <li>A suitable scale. On the back, explain why you chose it and calculate 3 measurements.</li>
+      </ol>
+    </article>
+
+    <article class="task u2">
+      <h4><span lang="es">Apartado 6 · Perspectiva</span><span lang="en">Section 6 · Perspective drawing</span></h4>
+      <div class="meta"><span lang="es">1 hoja</span><span lang="en">1 sheet</span></div>
+      <p lang="es">Dibuja tu objeto en perspectiva caballera o isométrica, con instrumentos y coloreada.</p>
+      <p lang="en">Draw your object in cavalier oblique or isometric perspective, with instruments and coloured in.</p>
+    </article>
+
+    <article class="task">
+      <h4><span lang="es">Apartado 7 · Planificación y presupuesto</span><span lang="en">Section 7 · Planning and budget</span></h4>
+      <div class="meta"><span lang="es">1 o 2 hojas</span><span lang="en">1 or 2 sheets</span></div>
+      <ol lang="es">
+        <li><b>Lista de materiales</b>: cada pieza con su nombre, material, medidas y cantidad.</li>
+        <li><b>Hoja de proceso</b>: los pasos para fabricarlo en orden (mide, marca, corta, perfora, monta, acaba). En cada paso, la herramienta que usarías y una norma de seguridad.</li>
+        <li><b>Presupuesto</b>: tabla con cada material, cantidad, precio y total. Escribe dónde has consultado los precios.</li>
+      </ol>
+      <ol lang="en">
+        <li><b>List of materials</b>: each part with its name, material, measurements and quantity.</li>
+        <li><b>Process sheet</b>: the steps to make it, in order (measure, mark, cut, drill, assemble, finish). For each step, the tool you would use and one safety rule.</li>
+        <li><b>Budget</b>: a table with each material, quantity, price and total. Write where you checked the prices.</li>
+      </ol>
+    </article>
+
+    <article class="task">
+      <h4><span lang="es">Apartado 8 · Sostenibilidad y mejoras</span><span lang="en">Section 8 · Sustainability and improvements</span></h4>
+      <div class="meta"><span lang="es">1 hoja</span><span lang="en">1 sheet</span></div>
+      <ol lang="es">
+        <li>Dibuja cómo cortarías las piezas en un tablero o en una plancha de cartón para <b>aprovechar el material</b> y desperdiciar lo menos posible.</li>
+        <li>Explica qué materiales reutilizados podrías usar y qué harías con el objeto cuando ya no sirva.</li>
+        <li>Escribe 2 mejoras que harías en una segunda versión.</li>
+      </ol>
+      <ol lang="en">
+        <li>Draw how you would cut the parts from a board or a sheet of cardboard to <b>make the most of the material</b> and waste as little as possible.</li>
+        <li>Explain which reused materials you could use and what you would do with the object when it is no longer useful.</li>
+        <li>Write 2 improvements you would make in a second version.</li>
+      </ol>
+    </article>
+
+    <article class="task" style="border-left-color:var(--orange)">
+      <h4><span lang="es">Opcional · Maqueta</span><span lang="en">Optional · Model</span></h4>
+      <p lang="es">Si quieres, construye una <b>maqueta</b> de tu objeto en cartón o con materiales reutilizados y tráela el día de la entrega. Hazla con cuidado y siguiendo las normas de seguridad. Puede mejorar también tu nota en el criterio de construcción (3.1).</p>
+      <p lang="en">If you want, build a <b>model</b> of your object from cardboard or reused materials and bring it on the day you hand in your project. Make it carefully and follow the safety rules. It can also improve your mark in the building criterion (3.1).</p>
+    </article>
+  </div>
+</section>
+
+<section id="comprueba">
+  <h2><span lang="es">Antes de entregar, comprueba</span><span lang="en">Before you hand it in, check</span></h2>
+  <p lang="es">Marca cada casilla cuando lo hayas comprobado en tu trabajo.</p>
+  <p lang="en">Tick each box when you have checked it in your work.</p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"><span><span lang="es">Mi profesor me confirmó el problema antes del 8 de enero.</span><span lang="en">My teacher confirmed my problem before 8 January.</span></span></label></li>
+    <li><label><input type="checkbox"><span><span lang="es">Están la portada y los 8 apartados, en orden.</span><span lang="en">The cover page and all 8 sections are there, in order.</span></span></label></li>
+    <li><label><input type="checkbox"><span><span lang="es">Cada apartado tiene su título y lo que se pide copiado en rojo o verde.</span><span lang="en">Each section has its title and what is asked copied out in red or green.</span></span></label></li>
+    <li><label><input type="checkbox"><span><span lang="es">Todo está hecho a mano, con mis palabras, y he escrito de dónde saqué la información y los precios.</span><span lang="en">Everything is handwritten, in my own words, and I have written where I found the information and the prices.</span></span></label></li>
+    <li><label><input type="checkbox"><span><span lang="es">La tabla de decisión justifica la idea que he elegido.</span><span lang="en">The decision table justifies the idea I chose.</span></span></label></li>
+    <li><label><input type="checkbox"><span><span lang="es">El plano tiene margen, cajetín, escala con cálculos, 3 vistas alineadas y acotación correcta.</span><span lang="en">The technical drawing has a border, a title block, a scale with calculations, 3 aligned views and correct dimensions.</span></span></label></li>
+    <li><label><input type="checkbox"><span><span lang="es">La lista de materiales, la hoja de proceso y el presupuesto coinciden con mi plano.</span><span lang="en">The list of materials, the process sheet and the budget match my drawing.</span></span></label></li>
+    <li><label><input type="checkbox"><span><span lang="es">Sé explicar mi trabajo en 2 o 3 minutos.</span><span lang="en">I can explain my work in 2 or 3 minutes.</span></span></label></li>
+  </ul>
+  <p class="progress" id="progress" aria-live="polite"></p>
+</section>
+
+<section id="rubrica">
+  <h2><span lang="es">Rúbrica de evaluación</span><span lang="en">Marking rubric</span></h2>
+  <p lang="es">Cada apartado se valora con cuatro niveles: <b>excelente</b> (todos los puntos), <b>bien</b> (75 %), <b>suficiente</b> (50 %) e <b>insuficiente</b> (0).</p>
+  <p lang="en">Each section is marked at four levels: <b>excellent</b> (full marks), <b>good</b> (75 %), <b>satisfactory</b> (50 %) and <b>insufficient</b> (0).</p>
+  <div class="scroll">
+  <table class="tbl" lang="es"><thead><tr><th>Apartado</th><th>Para el nivel excelente</th><th>Puntos</th><th>Criterios</th></tr></thead><tbody>
+    <tr><td>1 · El problema</td><td>Problema real bien descrito, con dibujo; 4 o 5 condiciones claras y medibles</td><td class="n">1</td><td>1.1</td></tr>
+    <tr><td>2 · Investigación</td><td>3 objetos comparados, con fuentes; las 5 lupas completas y con sentido</td><td class="n">1,5</td><td>1.1, 1.2</td></tr>
+    <tr><td>3 · Ideas y elección</td><td>3 ideas realmente distintas; tabla de decisión completa; elección bien justificada</td><td class="n">1,5</td><td>2.1</td></tr>
+    <tr><td>4 · Croquis acotado</td><td>3 vistas proporcionadas, con todas las medidas</td><td class="n">1</td><td>4.1</td></tr>
+    <tr><td>5 · Plano</td><td>Margen, cajetín, escala justificada con cálculos, vistas alineadas, líneas y acotación correctas</td><td class="n">2</td><td>4.1</td></tr>
+    <tr><td>6 · Perspectiva</td><td>Bien trazada con instrumentos, coherente con el plano</td><td class="n">0,5</td><td>4.1</td></tr>
+    <tr><td>7 · Planificación y presupuesto</td><td>Materiales con medidas; pasos en orden con herramienta y norma de seguridad; presupuesto con fuentes</td><td class="n">1,5</td><td>2.2</td></tr>
+    <tr><td>8 · Sostenibilidad y mejoras</td><td>Aprovechamiento del material dibujado; reutilización y fin de vida; 2 mejoras razonadas</td><td class="n">1</td><td>7.1</td></tr>
+  </tbody><tfoot><tr><td>Total</td><td></td><td class="n">10</td><td></td></tr></tfoot></table>
+  <table class="tbl" lang="en"><thead><tr><th>Section</th><th>For the excellent level</th><th>Points</th><th>Criteria</th></tr></thead><tbody>
+    <tr><td>1 · The problem</td><td>Real problem well described, with a drawing; 4 or 5 clear, measurable requirements</td><td class="n">1</td><td>1.1</td></tr>
+    <tr><td>2 · Research</td><td>3 objects compared, with sources; all 5 analyses complete and sensible</td><td class="n">1.5</td><td>1.1, 1.2</td></tr>
+    <tr><td>3 · Ideas and choice</td><td>3 really different ideas; complete decision table; choice well justified</td><td class="n">1.5</td><td>2.1</td></tr>
+    <tr><td>4 · Dimensioned sketch</td><td>3 views in proportion, with all the measurements</td><td class="n">1</td><td>4.1</td></tr>
+    <tr><td>5 · Technical drawing</td><td>Border, title block, justified scale with calculations, aligned views, correct lines and dimensions</td><td class="n">2</td><td>4.1</td></tr>
+    <tr><td>6 · Perspective drawing</td><td>Well drawn with instruments, consistent with the drawing</td><td class="n">0.5</td><td>4.1</td></tr>
+    <tr><td>7 · Planning and budget</td><td>Materials with measurements; steps in order with tool and safety rule; budget with sources</td><td class="n">1.5</td><td>2.2</td></tr>
+    <tr><td>8 · Sustainability and improvements</td><td>Material use drawn; reuse and end of life; 2 reasoned improvements</td><td class="n">1</td><td>7.1</td></tr>
+  </tbody><tfoot><tr><td>Total</td><td></td><td class="n">10</td><td></td></tr></tfoot></table>
+  </div>
+  <p class="note" lang="es">La <b>maqueta</b> es opcional y no suma a estos 10 puntos: se valora aparte en el criterio 3.1. La <b>defensa oral</b> es obligatoria.</p>
+  <p class="note" lang="en">The <b>model</b> is optional and does not add to these 10 points: it is assessed separately under criterion 3.1. The <b>oral defence</b> is compulsory.</p>
+  <p lang="es" style="color:var(--muted);font-size:.9rem">Los criterios de evaluación son los de la 1.ª evaluación (Decreto 235/2022 de la Región de Murcia).</p>
+  <p lang="en" style="color:var(--muted);font-size:.9rem">The evaluation criteria are those of the 1st term (Decree 235/2022, Region of Murcia).</p>
+</section>
+</main>
+
+<footer>
+<style>
+.fe-foot{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 16px 26px;text-align:center}
+.fe-seal{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid transparent;border-radius:999px;
+  padding:6px 14px;cursor:pointer;font:inherit;font-size:.86rem;color:var(--navy,#16365c);opacity:.82;transition:opacity .2s,border-color .2s,background .2s}
+.fe-seal:hover{opacity:1;border-color:var(--line,#c9d6e3);background:rgba(22,54,92,.04)}
+.fe-seal:focus-visible{outline:3px solid var(--orange,#e8710a);outline-offset:2px;opacity:1}
+.fe-cross{font-size:1.05rem;line-height:1;color:var(--orange,#e8710a);font-family:"Segoe UI Symbol","Noto Sans Symbols","DejaVu Sans",serif}
+.fe-seal i{font-style:italic;letter-spacing:.01em}
+.fe-copy{font-size:.78rem;color:var(--muted,#5b6876)}
+.fe-copy:empty{display:none}
+.fe-back{position:fixed;inset:0;z-index:1000;background:rgba(14,30,52,.55);display:flex;align-items:center;justify-content:center;padding:16px;
+  opacity:0;transition:opacity .2s}
+.fe-back[hidden]{display:none}
+.fe-back.on{opacity:1}
+.fe-modal{position:relative;background:#fff;color:#1d2733;max-width:560px;width:100%;max-height:calc(100vh - 32px);overflow:auto;
+  border-radius:16px;border-top:6px solid var(--orange,#e8710a);box-shadow:0 18px 50px rgba(0,0,0,.28);padding:28px 26px 22px;
+  transform:translateY(8px);transition:transform .2s;line-height:1.6}
+.fe-back.on .fe-modal{transform:none}
+.fe-modal h2{margin:0 36px 14px 0;font-size:1.3rem;color:var(--navy,#16365c);font-family:var(--font-head,inherit);display:flex;gap:10px;align-items:baseline}
+.fe-modal h2 .fe-cross{font-size:1.35rem}
+.fe-modal p{margin:0 0 12px}
+.fe-modal blockquote{margin:16px 0 0;padding:10px 14px;border-left:4px solid var(--orange,#e8710a);background:rgba(232,113,10,.07);border-radius:0 10px 10px 0}
+.fe-modal blockquote p{margin:0;font-style:italic}
+.fe-modal blockquote cite{display:block;margin-top:4px;font-style:normal;font-size:.86rem;font-weight:600;color:var(--navy,#16365c)}
+.fe-modal blockquote + blockquote{margin-top:10px}
+.fe-x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line,#c9d6e3);background:#fff;
+  font-size:1.3rem;line-height:1;cursor:pointer;color:var(--navy,#16365c)}
+.fe-x:hover{background:rgba(22,54,92,.06)}
+.fe-x:focus-visible,.fe-ok:focus-visible{outline:3px solid var(--orange,#e8710a);outline-offset:2px}
+.fe-actions{display:flex;justify-content:flex-end;margin-top:18px}
+.fe-ok{border:0;border-radius:10px;background:var(--navy,#16365c);color:#fff;font:inherit;font-weight:600;padding:9px 18px;cursor:pointer}
+.fe-sign{margin-top:14px;font-size:.84rem;color:var(--muted,#5b6876)}
+.fe-sign:empty{display:none}
+@media (max-width:520px){.fe-modal{padding:24px 18px 18px;border-radius:14px}.fe-modal h2{font-size:1.15rem}}
+@media (prefers-reduced-motion:reduce){.fe-back,.fe-modal{transition:none}}
+@media print{.fe-foot,.fe-back{display:none!important}}
+.fe-ai{margin:10px 0 0;font-size:.82rem;color:#6b7785;text-align:center;font-style:italic}
+</style>
+<div class="fe-foot">
+  <button type="button" class="fe-seal" id="feSeal" aria-haspopup="dialog" aria-controls="feBack">
+    <span class="fe-cross" aria-hidden="true">✝</span><i>Una inspiración, un don y un servicio</i>
+  </button>
+  <div class="fe-copy" id="feCopy">© 2026 Jesús · Todos los derechos reservados</div>
+</div>
+<div class="fe-back" id="feBack" hidden>
+  <div class="fe-modal" role="dialog" aria-modal="true" aria-labelledby="feTitle" tabindex="-1">
+    <button type="button" class="fe-x" id="feX" aria-label="Cerrar">×</button>
+    <h2 id="feTitle"><span class="fe-cross" aria-hidden="true">✝</span><span>Una inspiración, un don y un servicio</span></h2>
+    <p>Reconozco en Dios el origen de mis talentos, de mi creatividad y de la inspiración que me impulsa a desarrollar estas herramientas.</p>
+    <p>Con gratitud al Señor, pongo mi trabajo y sus frutos al servicio de los demás, con el deseo de facilitar tareas, resolver necesidades y contribuir, aunque sea modestamente, a mejorar la vida de las personas.</p>
+    <p>A Él ofrezco este trabajo, con sus aciertos, sus limitaciones y todo lo que aún queda por aprender y mejorar.</p>
+    <blockquote><p>«Todo buen regalo y todo don perfecto viene de arriba».</p><cite>Santiago 1,17</cite></blockquote>
+    <blockquote><p>«Poned al servicio de los demás el carisma que cada uno ha recibido».</p><cite>1 Pedro 4,10</cite></blockquote>
+    <div class="fe-sign">— Jesús</div>
+    <p class="fe-ai">Aplicación creada con ayuda de inteligencia artificial, pensada y desarrollada por Jesús.</p>
+    <div class="fe-actions"><button type="button" class="fe-ok" id="feOk">Cerrar</button></div>
+  </div>
+</div>
+<script>
+(function(){
+  var seal=document.getElementById("feSeal"), back=document.getElementById("feBack");
+  if(!seal||!back) return;
+  var box=back.querySelector(".fe-modal"), last=null, prevOverflow="";
+  function focusables(){ return Array.prototype.filter.call(box.querySelectorAll("button,[href],input,select,textarea,[tabindex]:not([tabindex='-1'])"),function(e){return !e.disabled&&e.offsetParent!==null;}); }
+  function onKey(e){
+    if(e.key==="Escape"||e.key==="Esc"){ e.preventDefault(); e.stopPropagation(); close(); return; }
+    if(e.key==="Tab"){ var f=focusables(); if(!f.length) return; var a=f[0], z=f[f.length-1];
+      if(e.shiftKey && (document.activeElement===a||document.activeElement===box)){ e.preventDefault(); z.focus(); }
+      else if(!e.shiftKey && document.activeElement===z){ e.preventDefault(); a.focus(); } }
+  }
+  function open(){
+    last=document.activeElement; back.hidden=false; prevOverflow=document.body.style.overflow; document.body.style.overflow="hidden";
+    requestAnimationFrame(function(){ back.classList.add("on"); });
+    document.addEventListener("keydown",onKey,true); document.getElementById("feX").focus();
+  }
+  function close(){
+    if(back.hidden) return;
+    back.classList.remove("on"); back.hidden=true; document.body.style.overflow=prevOverflow;
+    document.removeEventListener("keydown",onKey,true);
+    if(last&&last.focus) last.focus(); else seal.focus();
+  }
+  seal.addEventListener("click",open);
+  document.getElementById("feX").addEventListener("click",close);
+  document.getElementById("feOk").addEventListener("click",close);
+  back.addEventListener("click",function(e){ if(e.target===back) close(); });
+})();
+</script>
+</footer>
+
+<script>
+(function(){
+  var KEY="tyd1_mej1ev_";
+  function get(k){ try{ return localStorage.getItem(KEY+k); }catch(e){ return null; } }
+  function set(k,v){ try{ localStorage.setItem(KEY+k,v); }catch(e){} }
+  var btns=document.querySelectorAll("button[data-lang]");
+  function setLang(l){
+    if(l!=="es"&&l!=="en") l="es";
+    document.documentElement.lang=l;
+    for(var i=0;i<btns.length;i++) btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-lang")===l ? "true":"false");
+    document.title = l==="en" ? "Grade improvement project · 1st term · Technology and Digitalisation 1 ESO" : "Trabajo de mejora de nota · 1.ª evaluación · Tecnología y Digitalización 1.º ESO";
+    set("lang",l); progress();
+  }
+  for(var i=0;i<btns.length;i++) btns[i].addEventListener("click",function(){ setLang(this.getAttribute("data-lang")); });
+  var q=(location.search.match(/[?&]lang=(es|en)/)||[])[1];
+  document.getElementById("printBtn").addEventListener("click",function(){ window.print(); });
+  var boxes=document.querySelectorAll("#checklist input");
+  var saved=(get("check")||"").split("");
+  for(var j=0;j<boxes.length;j++){
+    boxes[j].checked = saved[j]==="1";
+    boxes[j].addEventListener("change",function(){ var s=""; for(var k=0;k<boxes.length;k++) s+=boxes[k].checked?"1":"0"; set("check",s); progress(); });
+  }
+  function progress(){
+    var n=0; for(var k=0;k<boxes.length;k++) if(boxes[k].checked) n++;
+    var en=document.documentElement.lang==="en", t=boxes.length;
+    document.getElementById("progress").textContent = n===t ? (en?"✅ All checked. Your project is ready to hand in!":"✅ Todo comprobado. ¡Tu trabajo está listo para entregar!")
+      : (en? n+" of "+t+" checked" : n+" de "+t+" comprobados");
+  }
+  setLang(q || get("lang") || "es");
+})();
+</script>
+</body>
+</html>
